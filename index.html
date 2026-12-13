@@ -3,11 +3,12 @@
 *{box-sizing:border-box}body{--bg:#f3f5fa;--card:white;--ink:#17243e;--mut:#556782;--we:#ffe9e5;--red:#bd322c;--line:#dde4ee;margin:0;background:var(--bg);color:var(--ink);font:15px system-ui}
 body.dark{color-scheme:dark;--bg:#0e1625;--card:#1c293f;--ink:#f3f7ff;--mut:#b5c3db;--we:#482931;--red:#ffaba2;--line:#34435b}
 main,dialog{max-width:560px;margin:auto;padding:16px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font-weight:800;font-size:21px;letter-spacing:-.7px}svg{vertical-align:middle;margin-right:6px}button,select,input{font:600 14px system-ui;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:42px;cursor:pointer}button:active{transform:scale(.97)}nav{margin:18px 0 12px}nav button{font-size:22px;padding:4px 14px}nav select{border:none;background:var(--bg);font-size:17px;padding:4px}section{border-radius:19px;background:var(--card);padding:14px;margin:12px 0}article{background:linear-gradient(115deg,#112948,#204c76);color:white;border-radius:20px;padding:18px}article strong{font-size:30px}small,p,summary{font-size:13px;color:var(--mut);line-height:1.55}article small{color:#d5e4fa}progress{width:100%;height:9px;accent-color:#58dec3;margin:10px 0}#grid,.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;user-select:none}.week{color:var(--mut);font-size:12px;margin:14px 0 7px}.week b:nth-last-child(-n+2),.hol{color:var(--red)}#grid button{min-width:0;padding:5px 0;height:54px;border:none;background:var(--bg);position:relative;font-size:15px;border-radius:9px}#grid .we{background:var(--we);color:var(--red)}#grid .hol:after{content:'';position:absolute;right:4px;top:5px;background:#ed9224;border-radius:50%;width:6px;height:6px}#grid .today{box-shadow:inset 0 0 0 2px #3896ef}#grid .sel,.primary{background:#2165c7;color:white}em{display:block;font:700 10px system-ui;height:15px;margin-top:3px;color:inherit}em.busy{background:#156856;color:white;border-radius:5px;margin-inline:2px}.edit{touch-action:none}.red{background:#d73735;color:white;border:none}h3{margin:0;font-size:16px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats b{display:block;font-size:20px}summary{cursor:pointer;padding:9px 0}dialog{background:var(--card);color:var(--ink);border:0;border-radius:22px;width:95%;max-height:92dvh}dialog::backdrop{background:#07173199}dialog select,dialog input{width:100%;margin:5px 0 12px}dialog button{flex:1;padding:9px 5px}label{font-size:13px}#msg{color:var(--red)}#cal{padding:12px}#undo{font-size:12px}button:disabled{opacity:.45}p{margin:9px 0}
+#theme{font-size:24px;width:44px;padding:0;line-height:1}#grid button.shift{background:#116954;color:white}#grid button.shift.sel{background:#2165c7}#grid button.shift.hol:after{background:#ffbf54}#grid em{font-size:clamp(9px,2.7vw,12px);white-space:nowrap}#holidays{display:block}
 </style>
 <main><header><span><svg width="32" height="36" viewBox="0 0 32 36"><path fill="#de3b35" d="M16 0 31 6v11q0 11-15 19Q1 28 1 17V6Z"/><path fill="white" d="M13 8h6v6h6v6h-6v6h-6v-6H7v-6h6Z"/></svg>TureSalvator</span><button id="theme"></button></header>
 <nav><button id="prev" aria-label="Luna anterioară">‹</button><div><select id="month" aria-label="Luna"></select><select id="year" aria-label="Anul"></select></div><button id="next" aria-label="Luna următoare">›</button></nav>
 <article id="total"></article>
-<section id="cal"><div class="row"><h3 id="titleCal">Calendar</h3><button id="undo">Anulează</button><button class="red" id="edit">Editați</button></div><p id="hint"></p><div class="week"><b>Lu</b><b>Ma</b><b>Mi</b><b>Jo</b><b>Vi</b><b>Sâ</b><b>Du</b></div><div id="grid"></div><p><span style="color:#ed9224">●</span> Sărbătoare legală　<span class="hol">■</span> Weekend</p><details><summary id="hs"></summary><small id="holidays"></small></details></section>
+<section id="cal"><div class="row"><h3 id="titleCal">Calendar</h3><button id="undo">Anulează</button><button class="red" id="edit">Editați</button></div><p id="hint"></p><div class="week"><b>Lu</b><b>Ma</b><b>Mi</b><b>Jo</b><b>Vi</b><b>Sâ</b><b>Du</b></div><div id="grid"></div><p><span style="color:#ed9224">●</span> Sărbătoare legală　<span class="hol">■</span> Weekend</p><details open><summary id="hs"></summary><small id="holidays"></small></details></section>
 <section><h3>Orele lunii</h3><p></p><div class="stats" id="stats"></div><details><summary>Cum se calculează?</summary><p>Norma este de 8 ore de luni până vineri, fără sărbătorile legale din România. Paștele și Rusaliile urmează calendarul ortodox. Liber, C.O., C.O.S. și CM sunt marcaje fără ore lucrate. Nu modifică norma de bază.</p><p>Cursul se aplică numai în zile lucrătoare. Tura de 24 h se împarte între două zile. SDSL include orele planificate sâmbăta, duminica sau în sărbători legale, o singură dată. Reperul de 40% se aplică tuturor orelor calendaristice de weekend. Estimare pentru planificare.</p></details></section><p id="save"></p></main>
 <dialog id="panel"><div class="row"><h3 id="dates"></h3><button style="flex:none" id="closePanel">Închide</button></div><p id="info"></p>
 <label>Activitate<select id="type"></select></label>
@@ -20,7 +21,7 @@ const $=id=>document.getElementById(id),D=(y,m,d)=>new Date(y,m,d,12),key=d=>[d.
 let y=now.getFullYear(),m=now.getMonth(),db={},dark=false,undo=null,clip=null,editing=false,selected=new Set(),drag=null,days=[]
 try{db=JSON.parse(localStorage.tsData||'{}');dark=localStorage.tsTheme==='true'}catch{}
 function save(){try{localStorage.tsData=JSON.stringify(db);localStorage.tsTheme=dark;$('save').textContent='Salvare locală pe acest dispozitiv · Versiune de probă'}catch{$('save').textContent='Salvarea este blocată. Datele se pierd la închidere.'}}
-function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀ Luminos':'☾ Întunecat';save()}
+function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀':'☾';$('theme').ariaLabel=dark?'Activează modul luminos':'Activează modul întunecat';save()}
 $('theme').onclick=()=>{dark=!dark;theme()};theme()
 const cache={}
 function holiday(d){
@@ -43,8 +44,8 @@ days=Array.from({length:D(y,m+1,0).getDate()},(_,i)=>D(y,m,i+1))
 let norm=days.filter(work).length*8,w=0,s=0,total=0,all=days.filter(we).length*24,hs=[]
 $('grid').innerHTML=days.map((d,i)=>{
 let k=key(d),v=db[k],c=carry(d),h=c+(v?Math.min(v.h,24-v.s):0),b=holiday(d)
-total+=h;if(we(d))w+=h;if(we(d)||b)s+=h;if(b)hs.push(i+1+' · '+b)
-return '<button data-i="'+i+'" style="'+(i?'':'grid-column:'+((d.getDay()+6)%7+1))+'" class="'+[we(d)?'we':'',b?'hol':'',k===key(now)?'today':''].join(' ')+'">'+(i+1)+'<em class="'+(h?'busy':'')+'">'+(v?codes[v.t]:c?'↳':'')+(h?' '+fmt(h).slice(0,-2):'')+'</em></button>'}).join('')
+total+=h;if(we(d))w+=h;if(we(d)||b)s+=h;if(b)hs.push(i+1+' · '+b+' — Liber de stat')
+return '<button data-i="'+i+'" style="'+(i?'':'grid-column:'+((d.getDay()+6)%7+1))+'" class="'+[v?.h?'shift':'',we(d)?'we':'',b?'hol':'',k===key(now)?'today':''].join(' ')+'">'+(i+1)+'<em>'+(v?codes[v.t]+(v.h?' '+fmt(v.h).replace(' ',''):''):'')+'</em></button>'}).join('')
 $('total').innerHTML='<div class="row"><small>Ore planificate</small><small>Normă lunară</small></div><div class="row"><strong>'+fmt(total)+'</strong><b>'+fmt(norm)+'</b></div><progress max="'+norm+'" value="'+total+'"></progress><div class="row"><small>'+norm/8+' zile × 8 h</small><small>'+fmt(Math.abs(norm-total))+(total>norm?' peste normă':' de planificat')+'</small></div>'
 $('stats').innerHTML=[['Weekend planificat',w],['SDSL planificat',s],['Total weekend',all],['40% din weekend',all*.4]].map(([l,n])=>'<div><small>'+l+'</small><b>'+fmt(n)+'</b></div>').join('')
 $('hs').textContent='Sărbători legale ('+hs.length+')';$('holidays').innerHTML=hs.join('<br>')||'Nicio sărbătoare legală.';paint()}
@@ -62,10 +63,10 @@ $('grid').onpointermove=e=>{if(drag){let b=document.elementFromPoint(e.clientX,e
 $('grid').onpointerup=$('grid').onpointercancel=()=>drag=null
 const dates=()=>Array.from(selected).sort((a,b)=>a-b).map(i=>days[i])
 function fields(){let t=+$('type').value;$('fraction').hidden=![0,4].includes(t);$('custom').hidden=!(t===7||(!$('fraction').hidden&&$('slot').value==='custom'));$('course').hidden=t!==6;$('msg').textContent=''}
-$('type').onchange=$('slot').onchange=fields
+$('type').onchange=()=>{if($('type').value==='0')$('slot').value='8,24';fields()};$('slot').onchange=fields
 function openPanel(){let a=dates(),d=a[0],v=db[key(d)]||{t:0,s:8,h:24}
 $('dates').textContent=a.length===1?d.toLocaleDateString('ro',{day:'numeric',month:'long'}):a.length+' zile selectate'
-$('info').textContent=[holiday(d),carry(d)?fmt(carry(d))+' din ziua precedentă':'',a.length>1?'Setările pornesc de la prima zi.':''].filter(Boolean).join(' · ')
+$('info').textContent=[holiday(d)?holiday(d)+' — Liber de stat':'',carry(d)?fmt(carry(d))+' din ziua precedentă':'',a.length>1?'Setările pornesc de la prima zi.':''].filter(Boolean).join(' · ')
 $('type').value=v.t;$('slot').value=v.s+','+v.h;if(!$('slot').value)$('slot').value=v.h?'custom':'8,24'
 $('start').value=pad(Math.floor(v.s))+':'+pad(Math.round(v.s%1*60));$('hours').value=v.t===7||$('slot').value==='custom'?v.h:8
 $('end').min=key(d);$('end').max='2099-12-31';$('end').value=key(a.at(-1));$('paste').disabled=!clip;fields();$('panel').showModal()}
@@ -85,4 +86,3 @@ else if(!$('fraction').hidden)[s,h]=$('slot').value.split(',').map(Number)
 commit(a.map(d=>[d,{t,s,h}]))}
 render()
 </script></html>
-                                                                                      
