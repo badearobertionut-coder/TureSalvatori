@@ -1,736 +1,821 @@
-
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172b4d">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#111827">
 <title>TureSalvatori</title>
 
 <style>
 :root {
-  --bg: #f1f4f8;
-  --card: #ffffff;
-  --text: #172b4d;
-  --muted: #718096;
-  --border: #e2e8f0;
-  --weekend: #fff0e8;
-  --input: #f8fafc;
+  --bg:#f1f3f6;
+  --surface:#ffffff;
+  --text:#172033;
+  --muted:#8490a2;
+  --line:#e7eaf0;
+  --accent:#D94B50;
+  --shadow:0 5px 22px rgba(20,30,50,.07);
 }
-
 body.dark {
-  --bg: #111827;
-  --card: #1f2937;
-  --text: #f9fafb;
-  --muted: #a0aec0;
-  --border: #374151;
-  --weekend: #49302a;
-  --input: #111827;
+  --bg:#101722;
+  --surface:#1c2736;
+  --text:#f1f5f9;
+  --muted:#9aa8bb;
+  --line:#303d4e;
+  --shadow:0 5px 22px rgba(0,0,0,.2);
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  padding: 16px;
-  padding-bottom: 30px;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, sans-serif;
-  transition: background .2s;
+  margin:0;
+  font-family:system-ui,-apple-system,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:.2s;
 }
-
+button {font:inherit;cursor:pointer}
+.app {
+  max-width:650px;
+  margin:auto;
+  padding:18px 15px 35px;
+}
 header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
 }
-
-h1 {
-  font-size: 23px;
-  margin: 0;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
 }
-
-.subtitle {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 5px;
+.logo {
+  width:43px;height:43px;
+  background:#D94B50;
+  border-radius:14px;
+  display:grid;place-items:center;
+  color:white;font-size:23px;font-weight:800;
 }
-
+.brand h1 {font-size:19px;margin:0}
+.brand small {color:var(--muted);font-size:11px}
+.icon-btn {
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  width:42px;height:42px;
+  border-radius:13px;
+}
 .card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  padding: 15px;
-  margin-bottom: 15px;
+  background:var(--surface);
+  border-radius:20px;
+  padding:17px;
+  box-shadow:var(--shadow);
+  margin-bottom:15px;
 }
-
-button {
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 14px;
-  background: #1769aa;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
+.month-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
 }
-
-.secondary {
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
+.month-title {font-size:19px;font-weight:800}
+.month-controls {display:flex;gap:7px}
+.month-controls button {
+  border:1px solid var(--line);
+  color:var(--text);
+  background:var(--bg);
+  width:36px;height:36px;
+  border-radius:11px;
 }
-
-.monthbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
+.today-btn {
+  font-size:11px;
+  padding:8px 11px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--muted);
+  border-radius:9px;
 }
-
-.monthbar h2 {
-  font-size: 18px;
-  margin: 0;
+.weekdays,.calendar {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
 }
-
-.weekdays,
-.calendar {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-}
-
 .weekdays div {
-  text-align: center;
-  font-size: 12px;
-  color: var(--muted);
-  padding: 7px 0;
-  font-weight: bold;
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  padding:7px 0;
+  font-weight:700;
 }
-
-/* ZILE CALENDAR */
-
 .day {
-  min-height: 60px;
-  border-radius: 9px;
-  border: 1px solid var(--border);
-  background: var(--input);
-  padding: 5px 2px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  cursor: pointer;
-  transition: background .15s, transform .15s;
+  min-width:0;
+  aspect-ratio:1/1.12;
+  border-radius:10px;
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border:2px solid transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y;
 }
-
-.day:active {
-  transform: scale(.96);
+.day .number {font-size:13px;font-weight:700}
+.day .activity {
+  font-size:10px;
+  font-weight:800;
+  margin-top:3px;
+  overflow:hidden;
+  max-width:100%;
 }
-
-.day.weekend {
-  background: var(--weekend);
+.day.weekend:not(.assigned) {background:rgba(120,130,150,.13)}
+.day.today {border-color:var(--accent)}
+.day.selected {
+  outline:3px solid #e6a0a3;
+  outline-offset:-2px;
+  filter:brightness(1.1);
+  z-index:1;
 }
-
-.day.today {
-  outline: 2px solid #1769aa;
-  outline-offset: -2px;
+.day.empty {background:transparent}
+.day.assigned {color:white}
+.day.holiday:after {
+  content:"";
+  position:absolute;
+  top:4px;right:5px;
+  width:5px;height:5px;
+  background:#facc15;
+  border-radius:50%;
 }
-
-.day.empty {
-  background: transparent;
-  border: 0;
-  cursor: default;
-}
-
-/* NUMARUL ZILEI */
-
-.day-number {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-/* CODUL ACTIVITATII */
-
-.activity-tag {
-  color: white;
-  font-size: 13px;
-  font-weight: bold;
-  line-height: 1.2;
-  padding: 2px 3px;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-/* ZI CU ACTIVITATE */
-
-.day.has-activity {
-  border-color: transparent;
-  color: white;
-}
-
-.day.has-activity .day-number {
-  color: white;
-}
-
-.day.has-activity .activity-tag {
-  color: white;
-}
-
-.section-title {
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.info {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.5;
-}
-
-/* LEGENDA */
-
 .legend {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 11px;
-  margin-top: 15px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px 5px;
+  margin-top:17px;
 }
-
 .legend-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
+  display:flex;
+  align-items:center;
+  gap:5px;
+  font-size:10px;
+  color:var(--muted);
 }
-
-.legend-color {
-  width: 36px;
-  height: 30px;
-  border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 9px;
-  font-weight: bold;
-  flex-shrink: 0;
+.dot {width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.edit-bar {
+  display:flex;
+  gap:9px;
+  margin-top:14px;
 }
-
-/* FUNDAL PANOU */
-
-.panel-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: rgba(0,0,0,.55);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .3s, visibility .3s;
+.main-btn {
+  flex:1;
+  border:0;
+  border-radius:12px;
+  padding:13px;
+  font-weight:750;
+  background:#D94B50;
+  color:white;
 }
-
-.panel-overlay.show {
-  opacity: 1;
-  visibility: visible;
+.secondary-btn {
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--text);
+  border-radius:12px;
+  padding:12px 15px;
 }
-
-/* PANOU ACTIVITATI */
-
-.activity-panel {
-  position: fixed;
-  z-index: 1001;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 60%;
-  min-height: 360px;
-  max-height: 650px;
-  background: var(--card);
-  color: var(--text);
-  border-radius: 24px 24px 0 0;
-  padding: 15px 20px 25px;
-  padding-bottom: max(25px, env(safe-area-inset-bottom));
-  transform: translateY(105%);
-  transition: transform .4s cubic-bezier(.22,.8,.25,1);
-  box-shadow: 0 -8px 35px rgba(0,0,0,.2);
-  overflow-y: auto;
+.edit-active {
+  background:#a92d34;
 }
-
-.activity-panel.show {
-  transform: translateY(0);
+.hint {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:10px;
+  line-height:1.5;
 }
-
-.panel-handle {
-  width: 42px;
-  height: 5px;
-  border-radius: 10px;
-  background: var(--muted);
-  opacity: .4;
-  margin: 0 auto 20px;
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
 }
-
-.panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 5px;
+.stat {
+  padding:15px;
+  border-radius:15px;
+  background:var(--bg);
 }
-
-.panel-header h2 {
-  font-size: 21px;
-  margin: 0;
+.stat small {color:var(--muted);font-size:11px}
+.stat strong {
+  display:block;
+  font-size:23px;
+  margin-top:5px;
 }
-
-.panel-date {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 22px;
-  text-transform: capitalize;
+.stat span {font-size:10px;color:var(--muted)}
+.section-title {
+  font-size:14px;
+  font-weight:800;
+  margin:0 0 14px;
 }
-
+.progress {
+  height:8px;
+  border-radius:10px;
+  background:var(--bg);
+  overflow:hidden;
+  margin-top:10px;
+}
+.progress-fill {
+  height:100%;
+  width:0;
+  background:#269B62;
+  border-radius:10px;
+  transition:.3s;
+}
+.balance-line {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-top:12px;
+}
+.warning {
+  color:#D94B50;
+  font-size:11px;
+  margin-top:12px;
+  font-weight:700;
+}
+.setting-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.setting-row:last-child {border:0}
+.setting-row input {
+  width:85px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:9px;
+  border-radius:9px;
+  color:var(--text);
+  text-align:center;
+}
+.overlay {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.55);
+  z-index:10;
+  opacity:0;
+  pointer-events:none;
+  transition:.25s;
+}
+.overlay.show {opacity:1;pointer-events:auto}
+.panel {
+  position:fixed;
+  z-index:11;
+  bottom:0;left:0;right:0;
+  max-width:650px;
+  margin:auto;
+  height:60vh;
+  min-height:400px;
+  background:#182333;
+  color:white;
+  border-radius:25px 25px 0 0;
+  padding:19px 19px calc(22px + env(safe-area-inset-bottom));
+  transform:translateY(105%);
+  transition:transform .3s ease;
+  overflow-y:auto;
+}
+.panel.show {transform:translateY(0)}
+.handle {
+  width:42px;height:5px;
+  background:#536176;
+  border-radius:10px;
+  margin:0 auto 19px;
+}
+.panel-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:16px;
+}
+.panel-head h2 {font-size:18px;margin:0}
+.close-btn {
+  border:0;
+  background:#2b394b;
+  color:white;
+  border-radius:10px;
+  width:36px;height:36px;
+}
+.selected-info {
+  color:#aab8ca;
+  font-size:12px;
+  margin-bottom:17px;
+}
 .activity-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
 }
-
-.activity-choice {
-  background: var(--input);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 12px 8px;
-  min-height: 76px;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  text-align: left;
-  border-radius: 12px;
-  transition: transform .15s, border-color .15s;
+.activity-option {
+  border:1px solid rgba(255,255,255,.13);
+  border-radius:13px;
+  background:#263448;
+  color:white;
+  padding:14px 10px;
+  text-align:left;
+  display:flex;
+  align-items:center;
+  gap:11px;
 }
-
-.activity-choice:active {
-  transform: scale(.96);
+.activity-option:active {transform:scale(.97)}
+.activity-option .swatch {
+  width:13px;height:35px;
+  border-radius:5px;
+  flex-shrink:0;
 }
-
-.activity-choice.active {
-  border: 2px solid #1769aa;
-}
-
-.activity-icon {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.activity-name {
-  font-size: 12px;
-  font-weight: bold;
-  line-height: 1.3;
-}
-
+.activity-option strong {font-size:13px;display:block}
+.activity-option small {font-size:10px;color:#aab8ca}
 .panel-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 22px;
+  display:flex;
+  gap:9px;
+  margin-top:18px;
 }
-
 .panel-actions button {
-  flex: 1;
+  flex:1;
+  padding:13px 8px;
+  border-radius:12px;
+  border:1px solid #435168;
+  background:#263448;
+  color:white;
+  font-size:12px;
+  font-weight:700;
 }
-
-.delete {
-  background: #b8323c;
+.panel-actions .delete {color:#ff8585}
+.panel-actions .done {
+  background:#D94B50;
+  border-color:#D94B50;
 }
-
-.close-button {
-  background: var(--bg);
-  color: var(--text);
-  border: 1px solid var(--border);
+.bottom-note {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:17px;
 }
-
-@media (max-width: 360px) {
-  body {
-    padding: 10px;
-  }
-
-  .day {
-    min-height: 52px;
-  }
-
-  .activity-panel {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
+.toast {
+  position:fixed;
+  z-index:20;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,20px);
+  opacity:0;
+  pointer-events:none;
+  background:#263448;
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  font-size:12px;
+  transition:.2s;
+}
+.toast.show {opacity:1;transform:translate(-50%,0)}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:12px;
+}
+@media(max-width:370px) {
+  .app {padding:12px 10px}
+  .card {padding:12px}
+  .legend {grid-template-columns:repeat(2,1fr)}
+  .day .number {font-size:12px}
 }
 </style>
 </head>
 
 <body>
+<div class="app">
 
 <header>
-  <div>
-    <h1>TureSalvatori</h1>
-    <div class="subtitle">Evidența turelor și a orelor de serviciu</div>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <h1>TureSalvatori</h1>
+      <small>Calendarul tău operațional</small>
+    </div>
   </div>
-  <button class="secondary" id="themeButton" onclick="toggleTheme()">☾</button>
+  <button class="icon-btn" id="themeBtn" aria-label="Schimbă tema">☾</button>
 </header>
 
 <section class="card">
-  <div class="monthbar">
-    <button onclick="changeMonth(-1)">‹</button>
-    <h2 id="monthTitle"></h2>
-    <button onclick="changeMonth(1)">›</button>
+  <div class="month-head">
+    <div>
+      <div class="month-title" id="monthTitle"></div>
+      <button class="today-btn" id="todayBtn">ASTĂZI</button>
+    </div>
+    <div class="month-controls">
+      <button id="prevMonth">‹</button>
+      <button id="nextMonth">›</button>
+    </div>
   </div>
 
   <div class="weekdays">
-    <div>L</div>
-    <div>Ma</div>
-    <div>Mi</div>
-    <div>J</div>
-    <div>V</div>
-    <div>S</div>
-    <div>D</div>
+    <div>L</div><div>Ma</div><div>Mi</div>
+    <div>J</div><div>V</div><div>S</div><div>D</div>
   </div>
 
   <div class="calendar" id="calendar"></div>
 
-  <div class="info" style="margin-top:12px">
-    Apasă pe o zi pentru a adăuga o activitate.
-  </div>
-</section>
-
-<section class="card">
-  <div class="section-title">Legendă activități</div>
   <div class="legend" id="legend"></div>
+
+  <div class="edit-bar">
+    <button class="main-btn" id="editBtn">✎ EDITAȚI</button>
+    <button class="secondary-btn" id="clearSelectionBtn" style="display:none">ANULEAZĂ</button>
+  </div>
+  <div class="hint" id="hint">
+    Selectează o zi pentru a-i atribui o activitate.
+  </div>
 </section>
 
 <section class="card">
-  <div class="section-title">Informații</div>
-  <div class="info">
-    Activitățile sunt salvate automat în memoria locală a browserului.
+  <h3 class="section-title">Situația lunii</h3>
+  <div class="stats-grid">
+    <div class="stat">
+      <small>Ore lucrate</small>
+      <strong id="workedHours">0</strong>
+      <span>ore înregistrate</span>
+    </div>
+    <div class="stat">
+      <small>Ture înregistrate</small>
+      <strong id="shiftCount">0</strong>
+      <span>zile de activitate T</span>
+    </div>
+    <div class="stat">
+      <small>Ore de weekend</small>
+      <strong id="weekendHours">0</strong>
+      <span>ore sâmbătă și duminică</span>
+    </div>
+    <div class="stat">
+      <small>Ore de noapte</small>
+      <strong id="nightHours">0</strong>
+      <span>estimare configurabilă</span>
+    </div>
+    <div class="stat">
+      <small>Sărbători legale</small>
+      <strong id="holidayHours">0</strong>
+      <span>ore lucrate în zile marcate</span>
+    </div>
+    <div class="stat">
+      <small>Alte activități</small>
+      <strong id="otherCount">0</strong>
+      <span>înregistrări</span>
+    </div>
   </div>
 </section>
 
-<!-- FUNDAL PANOU -->
-
-<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
-
-<!-- PANOU SELECTARE ACTIVITATE -->
-
-<div class="activity-panel" id="activityPanel">
-
-  <div class="panel-handle"></div>
-
-  <div class="panel-header">
-    <h2>Alege activitatea</h2>
-    <button class="close-button" onclick="closePanel()">×</button>
+<section class="card">
+  <h3 class="section-title">Norma lunară</h3>
+  <div class="balance-line">
+    <span>Ore realizate</span>
+    <strong id="balanceWorked">0 h</strong>
   </div>
-
-  <div class="panel-date" id="panelDate"></div>
-
-  <div class="activity-grid" id="activityGrid"></div>
-
-  <div class="panel-actions">
-    <button class="delete" onclick="deleteActivity()">Șterge activitatea</button>
-    <button class="close-button" onclick="closePanel()">Închide</button>
+  <div class="progress">
+    <div class="progress-fill" id="progressFill"></div>
   </div>
+  <div class="balance-line">
+    <span>Normă configurată</span>
+    <strong id="balanceNorm">160 h</strong>
+  </div>
+  <div class="balance-line">
+    <span>Diferență</span>
+    <strong id="balanceDifference">-160 h</strong>
+  </div>
+  <div class="warning" id="weekendWarning" style="display:none">
+    Atenție: ai atins pragul de 40 de ore de weekend.
+  </div>
+</section>
 
+<section class="card">
+  <h3 class="section-title">Setări de calcul</h3>
+  <div class="setting-row">
+    <span>Ore pentru o tură (T)</span>
+    <input type="number" id="shiftHours" min="0" max="24" value="24">
+  </div>
+  <div class="setting-row">
+    <span>Ore de noapte / tură</span>
+    <input type="number" id="nightHoursConfig" min="0" max="24" value="8">
+  </div>
+  <div class="setting-row">
+    <span>Norma lunară (ore)</span>
+    <input type="number" id="monthlyNorm" min="0" max="400" value="160">
+  </div>
+  <div class="setting-row">
+    <span>Prag weekend (ore)</span>
+    <input type="number" id="weekendLimit" min="0" max="500" value="40">
+  </div>
+  <div class="hint">Valorile pot fi ajustate în funcție de programul și pontajul unității.</div>
+</section>
+
+<footer>
+  TureSalvatori · Organizare și evidență personală
+  <br>Versiune 1.0
+</footer>
 </div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="panel" id="panel">
+  <div class="handle"></div>
+  <div class="panel-head">
+    <h2>Editează activitățile</h2>
+    <button class="close-btn" id="closePanel">✕</button>
+  </div>
+  <div class="selected-info" id="selectedInfo">Nicio zi selectată</div>
+  <div class="activity-grid" id="activityGrid"></div>
+  <div class="panel-actions">
+    <button class="delete" id="deleteBtn">ȘTERGE</button>
+    <button id="cancelBtn">ANULEAZĂ</button>
+    <button class="done" id="doneBtn">GATA</button>
+  </div>
+  <div class="bottom-note">Modificările sunt salvate automat.</div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const activities = [
-  {code:"T", name:"Tură", color:"#D94B50"},
-  {code:"L", name:"Liber", color:"#269B62"},
-  {code:"C.O.", name:"Concediu de odihnă", color:"#2878D0"},
-  {code:"C.O.S.", name:"Concediu suplimentar", color:"#2878D0"},
-  {code:"S+", name:"Suplimentar", color:"#D85C91"},
-  {code:"C.M.", name:"Concediu medical", color:"#64748B"},
-  {code:"CURS", name:"Curs", color:"#96613D"},
-  {code:"M", name:"Misiune", color:"#E88732"}
+  {code:"T",name:"Tură",color:"#D94B50"},
+  {code:"L",name:"Liber",color:"#269B62"},
+  {code:"C.O.",name:"Concediu de odihnă",color:"#2878D0"},
+  {code:"C.O.S.",name:"Concediu suplimentar",color:"#2878D0"},
+  {code:"S+",name:"Suplimentar",color:"#D85C91"},
+  {code:"C.M.",name:"Concediu medical",color:"#64748B"},
+  {code:"CURS",name:"Curs",color:"#96613D"},
+  {code:"M",name:"Misiune",color:"#E88732"}
 ];
 
 const months = [
-  "Ianuarie","Februarie","Martie","Aprilie",
-  "Mai","Iunie","Iulie","August",
-  "Septembrie","Octombrie","Noiembrie","Decembrie"
+ "Ianuarie","Februarie","Martie","Aprilie",
+ "Mai","Iunie","Iulie","August",
+ "Septembrie","Octombrie","Noiembrie","Decembrie"
 ];
 
-let current = new Date();
-let selectedDate = null;
-let entries = {};
+const DAYS = ["Lu","Ma","Mi","Jo","Vi","Sâ","Du"];
 
-try {
-  entries = JSON.parse(localStorage.getItem("tureEntries")) || {};
-} catch(error) {
-  entries = {};
+const STORAGE = "turesalvatori_v1";
+
+let saved = {};
+let settings = {
+ shiftHours:24,
+ nightHours:8,
+ monthlyNorm:160,
+ weekendLimit:40
+};
+let viewDate = new Date();
+viewDate = new Date(viewDate.getFullYear(),viewDate.getMonth(),1);
+let selected = new Set();
+let editing = false;
+let startIndex = null;
+let pointerDown = false;
+let suppressClick = false;
+let activeDates = [];
+
+function dateKey(y,m,d) {
+ return `${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+}
+function parseKey(key) {
+ const [y,m,d]=key.split("-").map(Number);
+ return new Date(y,m-1,d);
+}
+function load() {
+ try {
+  const data=JSON.parse(localStorage.getItem(STORAGE)||"{}");
+  saved=data.saved||{};
+  settings={...settings,...(data.settings||{})};
+ } catch(e) {
+  saved={};
+ }
+}
+function persist() {
+ localStorage.setItem(STORAGE,JSON.stringify({saved,settings}));
+}
+function toast(message) {
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.classList.remove("show"),2000);
 }
 
-function dateKey(date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth()+1).padStart(2,"0");
-  const day = String(date.getDate()).padStart(2,"0");
-  return `${year}-${month}-${day}`;
+function easterDate(year) {
+ const a=year%19,b=Math.floor(year/100),c=year%100;
+ const d=Math.floor(b/4),e=b%4;
+ const f=Math.floor((b+8)/25);
+ const g=Math.floor((b-f+1)/3);
+ const h=(19*a+b-d-g+15)%30;
+ const i=Math.floor(c/4),k=c%4;
+ const l=(32+2*e+2*i-h-k)%7;
+ const m=Math.floor((a+11*h+22*l)/451);
+ const month=Math.floor((h+l-7*m+114)/31);
+ const day=((h+l-7*m+114)%31)+1;
+ return new Date(year,month-1,day);
 }
-
-function getActivity(code) {
-  return activities.find(activity => activity.code === code);
+function holidays(year) {
+ const result=new Set();
+ const fixed=[
+  "01-01","01-02","01-06","01-07","01-24",
+  "05-01","06-01","08-15","11-30",
+  "12-01","12-25","12-26"
+ ];
+ fixed.forEach(x=>result.add(`${year}-${x}`));
+ const easter=easterDate(year);
+ [-2,-1,0,1,49,50].forEach(offset=>{
+  const d=new Date(easter);
+  d.setDate(d.getDate()+offset);
+  result.add(dateKey(d.getFullYear(),d.getMonth(),d.getDate()));
+ });
+ return result;
 }
-
-/* AFISARE CALENDAR */
-
-function renderCalendar() {
-  const year = current.getFullYear();
-  const month = current.getMonth();
-
-  document.getElementById("monthTitle").textContent =
-    months[month] + " " + year;
-
-  const calendar = document.getElementById("calendar");
-  calendar.innerHTML = "";
-
-  const offset = (new Date(year,month,1).getDay()+6)%7;
-  const totalDays = new Date(year,month+1,0).getDate();
-
-  for(let i=0; i<offset; i++) {
-    const empty = document.createElement("div");
-    empty.className = "day empty";
-    calendar.appendChild(empty);
-  }
-
-  for(let dayNumber=1; dayNumber<=totalDays; dayNumber++) {
-    const date = new Date(year,month,dayNumber);
-    const key = dateKey(date);
-
-    const day = document.createElement("div");
-    day.className = "day";
-
-    if(date.getDay()===0 || date.getDay()===6) {
-      day.classList.add("weekend");
-    }
-
-    if(date.toDateString()===new Date().toDateString()) {
-      day.classList.add("today");
-    }
-
-    /* NUMARUL ZILEI */
-
-    const number = document.createElement("span");
-    number.className = "day-number";
-    number.textContent = dayNumber;
-    day.appendChild(number);
-
-    /* ACTIVITATEA SELECTATA */
-
-    if(entries[key]) {
-      const activity = getActivity(entries[key].type);
-
-      if(activity) {
-        day.classList.add("has-activity");
-
-        /* Toata caseta primeste culoarea activitatii */
-        day.style.backgroundColor = activity.color;
-
-        const tag = document.createElement("span");
-        tag.className = "activity-tag";
-        tag.textContent = activity.code;
-
-        day.appendChild(tag);
-      }
-    }
-
-    day.onclick = () => openPanel(date);
-
-    calendar.appendChild(day);
-  }
+function isWeekend(date) {
+ return date.getDay()===0||date.getDay()===6;
 }
-
-/* LEGENDA */
-
 function renderLegend() {
-  const legend = document.getElementById("legend");
-  legend.innerHTML = "";
+ document.getElementById("legend").innerHTML=activities.map(a=>`
+  <div class="legend-item">
+   <span class="dot" style="background:${a.color}"></span>
+   ${a.code}
+  </div>`).join("");
+}
+function renderCalendar() {
+ const year=viewDate.getFullYear();
+ const month=viewDate.getMonth();
+ document.getElementById("monthTitle").textContent=
+  `${months[month]} ${year}`;
 
-  activities.forEach(activity => {
-    const item = document.createElement("div");
-    item.className = "legend-item";
+ const first=new Date(year,month,1);
+ let offset=(first.getDay()+6)%7;
+ const total=new Date(year,month+1,0).getDate();
+ const today=new Date();
+ const holidaySet=holidays(year);
+ const grid=document.getElementById("calendar");
+ grid.innerHTML="";
 
-    const color = document.createElement("div");
-    color.className = "legend-color";
-    color.style.background = activity.color;
-    color.textContent = activity.code;
+ for(let i=0;i<42;i++) {
+  const dayNumber=i-offset+1;
+  const cell=document.createElement("div");
 
-    const name = document.createElement("span");
-    name.textContent = activity.name;
+  if(dayNumber<1||dayNumber>total) {
+   cell.className="day empty";
+   grid.appendChild(cell);
+   continue;
+  }
 
-    item.appendChild(color);
-    item.appendChild(name);
+  const key=dateKey(year,month,dayNumber);
+  const date=new Date(year,month,dayNumber);
+  const activity=saved[key];
+  const info=activities.find(a=>a.code===activity);
+  const isToday=date.toDateString()===today.toDateString();
+  const isHoliday=holidaySet.has(key);
 
-    legend.appendChild(item);
-  });
+  cell.className="day";
+  cell.dataset.key=key;
+  cell.dataset.index=i;
+
+  if(isWeekend(date)) cell.classList.add("weekend");
+  if(isToday) cell.classList.add("today");
+  if(isHoliday) cell.classList.add("holiday");
+  if(info) {
+   cell.classList.add("assigned");
+   cell.style.background=info.color;
+   cell.innerHTML=`
+    <span class="number">${dayNumber}</span>
+    <span class="activity">${info.code}</span>`;
+  } else {
+   cell.innerHTML=`<span class="number">${dayNumber}</span>`;
+  }
+  if(selected.has(key)) cell.classList.add("selected");
+
+  grid.appendChild(cell);
+ }
+ updateHint();
+ updateStats();
+}
+function updateHint() {
+ const hint=document.getElementById("hint");
+ if(editing) {
+  hint.textContent="Glisează de la ziua de început spre dreapta și apoi în jos pentru a selecta mai multe zile. Apasă GATA pentru confirmare.";
+ } else {
+  hint.textContent="Selectează o zi pentru a-i atribui o activitate.";
+ }
 }
 
-/* OPTIUNI ACTIVITATI */
-
-function renderActivityChoices() {
-  const grid = document.getElementById("activityGrid");
-  grid.innerHTML = "";
-
-  const key = dateKey(selectedDate);
-  const existing = entries[key] ? entries[key].type : "";
-
-  activities.forEach(activity => {
-    const button = document.createElement("button");
-
-    button.className = "activity-choice" +
-      (existing === activity.code ? " active" : "");
-
-    const icon = document.createElement("span");
-    icon.className = "activity-icon";
-    icon.style.background = activity.color;
-    icon.textContent = activity.code;
-
-    const name = document.createElement("span");
-    name.className = "activity-name";
-    name.textContent = activity.name;
-
-    button.appendChild(icon);
-    button.appendChild(name);
-
-    button.onclick = () => saveActivity(activity.code);
-
-    grid.appendChild(button);
-  });
+function openPanel() {
+ activeDates=[...selected];
+ document.getElementById("selectedInfo").textContent=
+  activeDates.length===1
+   ? `Zi selectată: ${activeDates[0]}`
+   : `${activeDates.length} zile selectate`;
+ document.getElementById("overlay").classList.add("show");
+ document.getElementById("panel").classList.add("show");
 }
-
-/* DESCHIDERE PANOU */
-
-function openPanel(date) {
-  selectedDate = new Date(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate()
-  );
-
-  document.getElementById("panelDate").textContent =
-    selectedDate.toLocaleDateString("ro-RO", {
-      weekday:"long",
-      day:"numeric",
-      month:"long",
-      year:"numeric"
-    });
-
-  renderActivityChoices();
-
-  document.getElementById("panelOverlay").classList.add("show");
-  document.getElementById("activityPanel").classList.add("show");
-
-  document.body.style.overflow = "hidden";
-}
-
-/* INCHIDERE PANOU */
-
 function closePanel() {
-  document.getElementById("panelOverlay").classList.remove("show");
-  document.getElementById("activityPanel").classList.remove("show");
-
-  document.body.style.overflow = "";
-
-  selectedDate = null;
+ document.getElementById("overlay").classList.remove("show");
+ document.getElementById("panel").classList.remove("show");
 }
-
-/* SALVARE ACTIVITATE */
-
-function saveActivity(type) {
-  if(!selectedDate) return;
-
-  const key = dateKey(selectedDate);
-
-  entries[key] = {type:type};
-
-  localStorage.setItem(
-    "tureEntries",
-    JSON.stringify(entries)
-  );
-
-  closePanel();
-  renderCalendar();
+function chooseActivity(code) {
+ activeDates.forEach(key=>{
+  saved[key]=code;
+ });
+ persist();
+ selected.clear();
+ editing=false;
+ updateEditButton();
+ closePanel();
+ renderCalendar();
+ toast("Activitate salvată");
 }
-
-/* STERGERE ACTIVITATE */
-
 function deleteActivity() {
-  if(!selectedDate) return;
+ activeDates.forEach(key=>delete saved[key]);
+ persist();
+ selected.clear();
+ editing=false;
+ updateEditButton();
+ closePanel();
+ renderCalendar();
+ toast("Activități șterse");
+}
+function updateEditButton() {
+ const btn=document.getElementById("editBtn");
+ const cancel=document.getElementById("clearSelectionBtn");
+ btn.textContent=editing?"✓ SELECTARE ACTIVĂ":"✎ EDITAȚI";
+ btn.classList.toggle("edit-active",editing);
+ cancel.style.display=editing?"block":"none";
+}
 
-  const key = dateKey(selectedDate);
+function startSelection(cell) {
+ if(!cell||!cell.dataset.key) return;
+ pointerDown=true;
+ startIndex=Number(cell.dataset.index);
+ selected.clear();
+ selected.add(cell.dataset.key);
+ renderCalendar();
+}
+function moveSelection(cell) {
+ if(!pointerDown||!cell||!cell.dataset.key) return;
+ const endIndex=Number(cell.dataset.index);
+ const low=Math.min(startIndex,endIndex);
+ const high=Math.max(startIndex,endIndex);
+ selected.clear();
 
-  if(!entries[key]) {
-    closePanel();
-    return;
+ for(let i=low;i<=high;i++) {
+  const item=document.querySelector(`.day[data-index="${i}"]`);
+  if(item) selected.add(item.dataset.key);
+ }
+ renderCalendar();
+}
+function endSelection() {
+ if(!pointerDown) return;
+ pointerDown=false;
+ suppressClick=true;
+ if(selected.size) openPanel();
+ setTimeout(()=>suppressClick=false,250);
+}
+
+function updateStats() {
+ const year=viewDate.getFullYear();
+ const month=viewDate.getMonth();
+ const days=new Date(year,month+1,0).getDate();
+ let worked=0,weekend=0,night=0,holiday=0;
+ let shifts=0,other=0;
+ const holidaySet=holidays(year);
+
+ for(let d=1;d<=days;d++) {
+  const key=dateKey(year,month,d);
+  const code=saved[key];
+  if(!code) continue;
+  const date=new Date(year,month,d);
+  const hours=code==="T"?Number(settings.shiftHours):0;
+  if(code==="T") {
+   shifts++;
+   worked+=hours;
+   if(isWeekend(date)) weekend+=hours;
+   if(holidaySet.has(key)) holiday+=hours;
+   night+=Math.min(hours,Number(settings.nightHours));
+  } else {
+   other++;
   }
+ }
+ const norm=Number(settings.monthlyNorm)||0;
+ const difference=worked-norm;
+ const percentage=norm?Math.min(100,worked/norm*100):0;
 
-  if(confirm("Ștergi activitatea din această zi?")) {
-    delete entries[key];
+ document.getElementById("workedHours").textContent=worked;
+ document.getElementById("shiftCount").textContent=shifts;
+ document.getElementById("weekendHours").textContent=weekend;
+ document.getElementById("nightHours").textContent=night;
+ document.getElementById("holidayHours").textContent=holiday;
+ document.getElementById("otherCount").textContent=other;
 
-    localStorage.setItem(
-      "tureEntries",
-      JSON.stringify(entries)
-    );
-
-    closePanel();
-    renderCalendar();
-  }
-}
-
-/* SCHIMBARE LUNA */
-
-function changeMonth(amount) {
-  current.setDate(1);
-  current.setMonth(current.getMonth()+amount);
-  renderCalendar();
-}
-
-/* MOD INTUNECAT */
-
-function toggleTheme() {
-  document.body.classList.toggle("dark");
-
-  const dark = document.body.classList.contains("dark");
-
-  localStorage.setItem(
-    "tureTheme",
-    dark ? "dark" : "light"
-  );
-
-  document.getElementById("themeButton").textContent =
-    dark ? "☀" : "☾";
-}
-
-function loadTheme() {
-  if(localStorage.getItem("tureTheme")==="dark") {
-    document.body.classList.add("dark");
-    document.getElementById("themeButton").textContent = "☀";
-  }
-}
-
-/* INITIALIZARE */
-
-loadTheme();
-renderCalendar();
-renderLegend();
-
-</script>
-
-</body>
-</html>
+ document.getElementById("balanceWorked").textContent=worked+" h";
+ document.getElementById("balanceNorm").textContent=norm+" h";
+ document.getElementById("balanceDifference").textContent=
+  (difference>0?"+":"")+difference+" h";
+ document.getEl
