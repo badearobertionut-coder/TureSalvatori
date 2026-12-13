@@ -9,222 +9,339 @@
 
 <style>
 :root {
-  --bg:#f1f4f8;
-  --card:#ffffff;
-  --text:#172b4d;
-  --muted:#718096;
-  --border:#e2e8f0;
-  --weekend:#fff0e8;
-  --input:#f8fafc;
+  --bg: #f1f4f8;
+  --card: #ffffff;
+  --text: #172b4d;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --weekend: #fff0e8;
+  --input: #f8fafc;
 }
-body.dark {
-  --bg:#111827;
-  --card:#1f2937;
-  --text:#f9fafb;
-  --muted:#a0aec0;
-  --border:#374151;
-  --weekend:#49302a;
-  --input:#111827;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  padding:16px;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:20px;
-}
-h1 {font-size:23px;margin:0}
-.subtitle {font-size:12px;color:var(--muted);margin-top:5px}
-.card {
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:15px;
-  margin-bottom:15px;
-}
-button {
-  border:0;
-  border-radius:9px;
-  padding:11px 14px;
-  background:#1769aa;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-}
-.secondary {
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
-}
-.monthbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:16px;
-}
-.monthbar h2 {font-size:18px;margin:0}
-.weekdays,.calendar {
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:5px;
-}
-.weekdays div {
-  text-align:center;
-  font-size:12px;
-  color:var(--muted);
-  padding:7px 0;
-  font-weight:bold;
-}
-.day {
-  min-height:59px;
-  border-radius:9px;
-  border:1px solid var(--border);
-  background:var(--input);
-  padding:5px 2px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  cursor:pointer;
-  overflow:hidden;
-}
-.day.weekend {background:var(--weekend)}
-.day.today {outline:2px solid #1769aa}
-.day.selected {border:2px solid #1769aa}
-.day.empty {background:transparent;border:0;cursor:default}
-.day-number {font-size:13px}
-.activity-tag {
-  color:white;
-  border-radius:4px;
-  padding:3px 4px;
-  font-size:10px;
-  font-weight:bold;
-  max-width:100%;
-  overflow:hidden;
-}
-.legend {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:11px;
-  margin-top:15px;
-}
-.legend-item {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:12px;
-}
-.legend-color {
-  width:36px;
-  height:30px;
-  border-radius:7px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:white;
-  font-size:9px;
-  font-weight:bold;
-  flex-shrink:0;
-}
-.section-title {font-size:16px;font-weight:bold}
-.info {font-size:12px;color:var(--muted);line-height:1.5}
 
-/* Fereastra popup */
-.modal-overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:rgba(0,0,0,.55);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+body.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f9fafb;
+  --muted: #a0aec0;
+  --border: #374151;
+  --weekend: #49302a;
+  --input: #111827;
 }
-.modal-overlay.show {display:flex}
-.modal {
-  width:100%;
-  max-width:380px;
-  background:var(--card);
-  color:var(--text);
-  border-radius:18px;
-  padding:19px;
-  box-shadow:0 15px 50px rgba(0,0,0,.25);
+
+* {
+  box-sizing: border-box;
 }
-.modal-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:5px;
+
+body {
+  margin: 0;
+  padding: 16px;
+  padding-bottom: 30px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background .2s;
 }
-.modal-header h3 {margin:0;font-size:19px}
-.close {
-  background:var(--bg);
-  color:var(--text);
-  font-size:21px;
-  padding:5px 11px;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
-.modal-date {
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:18px;
+
+h1 {
+  font-size: 23px;
+  margin: 0;
 }
+
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 14px;
+  background: #1769aa;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.monthbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.monthbar h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.weekdays,
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.weekdays div {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 7px 0;
+  font-weight: bold;
+}
+
+.day {
+  min-height: 60px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  padding: 5px 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.day.weekend {
+  background: var(--weekend);
+}
+
+.day.today {
+  outline: 2px solid #1769aa;
+}
+
+.day.empty {
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+
+.day-number {
+  font-size: 13px;
+}
+
+.activity-tag {
+  color: white;
+  border-radius: 4px;
+  padding: 3px 4px;
+  font-size: 10px;
+  font-weight: bold;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.info {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px;
+  margin-top: 15px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.legend-color {
+  width: 36px;
+  height: 30px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 9px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* FUNDALUL PANOUlUI */
+
+.panel-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0,0,0,.55);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+
+.panel-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* PANOU ACTIVITATI */
+
+.activity-panel {
+  position: fixed;
+  z-index: 1001;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 60%;
+  min-height: 360px;
+  max-height: 650px;
+  background: var(--card);
+  color: var(--text);
+  border-radius: 24px 24px 0 0;
+  padding: 15px 20px 25px;
+  padding-bottom: max(25px, env(safe-area-inset-bottom));
+  transform: translateY(105%);
+  transition: transform .4s cubic-bezier(.22,.8,.25,1);
+  box-shadow: 0 -8px 35px rgba(0,0,0,.2);
+  overflow-y: auto;
+}
+
+.activity-panel.show {
+  transform: translateY(0);
+}
+
+.panel-handle {
+  width: 42px;
+  height: 5px;
+  border-radius: 10px;
+  background: var(--muted);
+  opacity: .4;
+  margin: 0 auto 20px;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.panel-header h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.panel-date {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 22px;
+  text-transform: capitalize;
+}
+
 .activity-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
 }
+
 .activity-choice {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:6px;
-  background:transparent;
-  padding:0;
-  color:var(--text);
-  font-weight:normal;
+  background: var(--input);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 8px;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+  border-radius: 12px;
+  transition: transform .15s, border-color .15s;
 }
+
+.activity-choice:active {
+  transform: scale(.96);
+}
+
+.activity-choice.active {
+  border: 2px solid #1769aa;
+}
+
 .activity-icon {
-  width:100%;
-  height:54px;
-  border-radius:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:white;
-  font-size:14px;
-  font-weight:bold;
-  border:3px solid transparent;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
 }
-.activity-choice.active .activity-icon {
-  border-color:var(--text);
-  transform:scale(.96);
-}
+
 .activity-name {
-  font-size:10px;
-  text-align:center;
-  line-height:1.2;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.3;
 }
-.modal-actions {
-  display:flex;
-  gap:8px;
-  margin-top:20px;
+
+.panel-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
 }
-.modal-actions button {flex:1}
+
+.panel-actions button {
+  flex: 1;
+}
+
 .delete {
-  background:#b8323c;
+  background: #b8323c;
 }
-.cancel {
-  background:var(--bg);
-  color:var(--text);
-  border:1px solid var(--border);
+
+.close-button {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 360px) {
+  body {
+    padding: 10px;
+  }
+
+  .day {
+    min-height: 52px;
+  }
+
+  .activity-panel {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
 }
 </style>
 </head>
@@ -236,7 +353,7 @@ button {
     <h1>TureSalvatori</h1>
     <div class="subtitle">Evidența turelor și a orelor de serviciu</div>
   </div>
-  <button class="secondary" onclick="toggleTheme()" id="themeButton">☾</button>
+  <button class="secondary" id="themeButton" onclick="toggleTheme()">☾</button>
 </header>
 
 <section class="card">
@@ -247,14 +364,19 @@ button {
   </div>
 
   <div class="weekdays">
-    <div>L</div><div>Ma</div><div>Mi</div>
-    <div>J</div><div>V</div><div>S</div><div>D</div>
+    <div>L</div>
+    <div>Ma</div>
+    <div>Mi</div>
+    <div>J</div>
+    <div>V</div>
+    <div>S</div>
+    <div>D</div>
   </div>
 
   <div class="calendar" id="calendar"></div>
 
   <div class="info" style="margin-top:12px">
-    Apasă pe o zi pentru a alege activitatea.
+    Apasă pe o zi pentru a adăuga o activitate.
   </div>
 </section>
 
@@ -270,63 +392,70 @@ button {
   </div>
 </section>
 
-<!-- Fereastra activităților -->
-<div class="modal-overlay" id="modalOverlay" onclick="overlayClick(event)">
-  <div class="modal">
-    <div class="modal-header">
-      <h3>Alege activitatea</h3>
-      <button class="close" onclick="closeModal()">×</button>
-    </div>
+<!-- FUNDAL PANOU -->
 
-    <div class="modal-date" id="modalDate"></div>
+<div class="panel-overlay" id="panelOverlay" onclick="closePanel()"></div>
 
-    <div class="activity-grid" id="activityGrid"></div>
+<!-- PANOU SELECTARE ACTIVITATE -->
 
-    <div class="modal-actions">
-      <button class="delete" onclick="deleteActivity()">Șterge</button>
-      <button class="cancel" onclick="closeModal()">Închide</button>
-    </div>
+<div class="activity-panel" id="activityPanel">
+
+  <div class="panel-handle"></div>
+
+  <div class="panel-header">
+    <h2>Alege activitatea</h2>
+    <button class="close-button" onclick="closePanel()">×</button>
   </div>
+
+  <div class="panel-date" id="panelDate"></div>
+
+  <div class="activity-grid" id="activityGrid"></div>
+
+  <div class="panel-actions">
+    <button class="delete" onclick="deleteActivity()">Șterge activitatea</button>
+    <button class="close-button" onclick="closePanel()">Închide</button>
+  </div>
+
 </div>
 
 <script>
 const activities = [
-  {code:"T",name:"Tură",color:"#D94B50"},
-  {code:"L",name:"Liber",color:"#269B62"},
-  {code:"C.O.",name:"Concediu de odihnă",color:"#2878D0"},
-  {code:"C.O.S.",name:"Concediu suplimentar",color:"#2878D0"},
-  {code:"S+",name:"Suplimentar",color:"#D85C91"},
-  {code:"C.M.",name:"Concediu medical",color:"#64748B"},
-  {code:"CURS",name:"Curs",color:"#96613D"},
-  {code:"M",name:"Misiune",color:"#E88732"}
+  {code:"T", name:"Tură", color:"#D94B50"},
+  {code:"L", name:"Liber", color:"#269B62"},
+  {code:"C.O.", name:"Concediu de odihnă", color:"#2878D0"},
+  {code:"C.O.S.", name:"Concediu suplimentar", color:"#2878D0"},
+  {code:"S+", name:"Suplimentar", color:"#D85C91"},
+  {code:"C.M.", name:"Concediu medical", color:"#64748B"},
+  {code:"CURS", name:"Curs", color:"#96613D"},
+  {code:"M", name:"Misiune", color:"#E88732"}
 ];
 
 const months = [
- "Ianuarie","Februarie","Martie","Aprilie",
- "Mai","Iunie","Iulie","August",
- "Septembrie","Octombrie","Noiembrie","Decembrie"
+  "Ianuarie","Februarie","Martie","Aprilie",
+  "Mai","Iunie","Iulie","August",
+  "Septembrie","Octombrie","Noiembrie","Decembrie"
 ];
 
 let current = new Date();
 let selectedDate = null;
-let selectedType = "";
 
 let entries = {};
+
 try {
   entries = JSON.parse(localStorage.getItem("tureEntries")) || {};
-} catch(e) {
+} catch(error) {
   entries = {};
 }
 
 function dateKey(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth()+1).padStart(2,"0");
-  const d = String(date.getDate()).padStart(2,"0");
-  return `${y}-${m}-${d}`;
+  const year = date.getFullYear();
+  const month = String(date.getMonth()+1).padStart(2,"0");
+  const day = String(date.getDate()).padStart(2,"0");
+  return `${year}-${month}-${day}`;
 }
 
 function getActivity(code) {
-  return activities.find(a => a.code === code);
+  return activities.find(activity => activity.code === code);
 }
 
 function renderCalendar() {
@@ -340,17 +469,18 @@ function renderCalendar() {
   calendar.innerHTML = "";
 
   const offset = (new Date(year,month,1).getDay()+6)%7;
-  const days = new Date(year,month+1,0).getDate();
+  const totalDays = new Date(year,month+1,0).getDate();
 
-  for(let i=0;i<offset;i++) {
+  for(let i=0; i<offset; i++) {
     const empty = document.createElement("div");
     empty.className = "day empty";
     calendar.appendChild(empty);
   }
 
-  for(let d=1;d<=days;d++) {
-    const date = new Date(year,month,d);
+  for(let dayNumber=1; dayNumber<=totalDays; dayNumber++) {
+    const date = new Date(year,month,dayNumber);
     const key = dateKey(date);
+
     const day = document.createElement("div");
     day.className = "day";
 
@@ -362,17 +492,14 @@ function renderCalendar() {
       day.classList.add("today");
     }
 
-    if(selectedDate && key===dateKey(selectedDate)) {
-      day.classList.add("selected");
-    }
-
     const number = document.createElement("span");
     number.className = "day-number";
-    number.textContent = d;
+    number.textContent = dayNumber;
     day.appendChild(number);
 
     if(entries[key]) {
       const activity = getActivity(entries[key].type);
+
       if(activity) {
         const tag = document.createElement("span");
         tag.className = "activity-tag";
@@ -382,7 +509,8 @@ function renderCalendar() {
       }
     }
 
-    day.onclick = () => openModal(date);
+    day.onclick = () => openPanel(date);
+
     calendar.appendChild(day);
   }
 }
@@ -405,6 +533,7 @@ function renderLegend() {
 
     item.appendChild(color);
     item.appendChild(name);
+
     legend.appendChild(item);
   });
 }
@@ -413,10 +542,13 @@ function renderActivityChoices() {
   const grid = document.getElementById("activityGrid");
   grid.innerHTML = "";
 
+  const key = dateKey(selectedDate);
+  const existing = entries[key] ? entries[key].type : "";
+
   activities.forEach(activity => {
     const button = document.createElement("button");
     button.className = "activity-choice" +
-      (selectedType === activity.code ? " active" : "");
+      (existing === activity.code ? " active" : "");
 
     const icon = document.createElement("span");
     icon.className = "activity-icon";
@@ -436,13 +568,11 @@ function renderActivityChoices() {
   });
 }
 
-function openModal(date) {
-  selectedDate = date;
-  const key = dateKey(date);
-  selectedType = entries[key] ? entries[key].type : "";
+function openPanel(date) {
+  selectedDate = new Date(date.getFullYear(),date.getMonth(),date.getDate());
 
-  document.getElementById("modalDate").textContent =
-    date.toLocaleDateString("ro-RO",{
+  document.getElementById("panelDate").textContent =
+    selectedDate.toLocaleDateString("ro-RO", {
       weekday:"long",
       day:"numeric",
       month:"long",
@@ -450,28 +580,32 @@ function openModal(date) {
     });
 
   renderActivityChoices();
-  document.getElementById("modalOverlay").classList.add("show");
+
+  document.getElementById("panelOverlay").classList.add("show");
+  document.getElementById("activityPanel").classList.add("show");
+
+  document.body.style.overflow = "hidden";
 }
 
-function closeModal() {
-  document.getElementById("modalOverlay").classList.remove("show");
-}
+function closePanel() {
+  document.getElementById("panelOverlay").classList.remove("show");
+  document.getElementById("activityPanel").classList.remove("show");
 
-function overlayClick(event) {
-  if(event.target.id === "modalOverlay") {
-    closeModal();
-  }
+  document.body.style.overflow = "";
+
+  selectedDate = null;
 }
 
 function saveActivity(type) {
   if(!selectedDate) return;
 
   const key = dateKey(selectedDate);
-  entries[key] = {type};
+
+  entries[key] = {type:type};
 
   localStorage.setItem("tureEntries",JSON.stringify(entries));
 
-  closeModal();
+  closePanel();
   renderCalendar();
 }
 
@@ -481,14 +615,16 @@ function deleteActivity() {
   const key = dateKey(selectedDate);
 
   if(!entries[key]) {
-    closeModal();
+    closePanel();
     return;
   }
 
   if(confirm("Ștergi activitatea din această zi?")) {
     delete entries[key];
+
     localStorage.setItem("tureEntries",JSON.stringify(entries));
-    closeModal();
+
+    closePanel();
     renderCalendar();
   }
 }
@@ -501,21 +637,27 @@ function changeMonth(amount) {
 
 function toggleTheme() {
   document.body.classList.toggle("dark");
+
   const dark = document.body.classList.contains("dark");
 
-  localStorage.setItem("tureTheme",dark?"dark":"light");
+  localStorage.setItem("tureTheme",dark ? "dark" : "light");
+
   document.getElementById("themeButton").textContent =
     dark ? "☀" : "☾";
 }
 
-if(localStorage.getItem("tureTheme")==="dark") {
-  document.body.classList.add("dark");
-  document.getElementById("themeButton").textContent = "☀";
+function loadTheme() {
+  if(localStorage.getItem("tureTheme")==="dark") {
+    document.body.classList.add("dark");
+    document.getElementById("themeButton").textContent = "☀";
+  }
 }
 
+loadTheme();
 renderCalendar();
 renderLegend();
 </script>
 
 </body>
-</html>
+    </html>
+  
