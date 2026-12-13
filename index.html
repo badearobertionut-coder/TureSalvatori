@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172b4d">
+<title>TureSalvatori</title>
+
+<style>
+:root {
+  --bg: #f1f4f8;
+  --card: #ffffff;
+  --text: #172b4d;
+  --muted: #718096;
+  --border: #e2e8f0;
+  --accent: #1769aa;
+  --weekend: #fff0e8;
+}
+body.dark {
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f9fafb;
+  --muted: #a0aec0;
+  --border: #374151;
+  --accent: #60a5fa;
+  --weekend: #49302a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: .2s;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+h1 { font-size: 23px; margin: 0; }
+.subtitle { color: var(--muted); font-size: 13px; margin-top: 5px; }
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: var(--accent);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.monthbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.monthbar h2 { font-size: 19px; margin: 0; }
+.monthbar button { padding: 9px 13px; }
+.weekdays, .calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+.weekdays div {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: bold;
+  padding: 8px 0;
+}
+.day {
+  min-height: 53px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+.day.weekend { background: var(--weekend); }
+.day.today {
+  border: 2px solid var(--accent);
+  font-weight: bold;
+}
+.day.selected {
+  background: var(--accent);
+  color: white;
+}
+.day.empty {
+  background: transparent;
+  border: 0;
+  cursor: default;
+}
+.legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 15px;
+}
+.legend span { display: flex; align-items: center; gap: 6px; }
+.dot {
+  width: 10px; height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.info-title { font-weight: bold; margin-bottom: 7px; }
+.info-text { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <h1>TureSalvatori</h1>
+    <div class="subtitle">Evidența turelor și a orelor de serviciu</div>
+  </div>
+  <button onclick="toggleTheme()" id="themeButton">☾</button>
+</header>
+
+<section class="card">
+  <div class="monthbar">
+    <button onclick="changeMonth(-1)">‹</button>
+    <h2 id="monthTitle"></h2>
+    <button onclick="changeMonth(1)">›</button>
+  </div>
+
+  <div class="weekdays">
+    <div>L</div><div>Ma</div><div>Mi</div>
+    <div>J</div><div>V</div><div>S</div><div>D</div>
+  </div>
+
+  <div class="calendar" id="calendar"></div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:var(--weekend)"></i>Weekend</span>
+    <span><i class="dot" style="background:var(--accent)"></i>Selectat</span>
+  </div>
+</section>
+
+<section class="card">
+  <div class="info-title" id="selectedTitle">Selectează o zi</div>
+  <div class="info-text" id="selectedInfo">
+    Aici vor apărea activitățile și orele înregistrate.
+  </div>
+</section>
+
+<script>
+const months = [
+ "Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie",
+ "Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"
+];
+
+let current = new Date();
+let selectedDate = null;
+
+function renderCalendar() {
+  const year = current.getFullYear();
+  const month = current.getMonth();
+
+  document.getElementById("monthTitle").textContent =
+    months[month] + " " + year;
+
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+
+  const firstDay = new Date(year, month, 1);
+  const offset = (firstDay.getDay() + 6) % 7;
+  const days = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < offset; i++) {
+    const empty = document.createElement("div");
+    empty.className = "day empty";
+    calendar.appendChild(empty);
+  }
+
+  for (let d = 1; d <= days; d++) {
+    const date = new Date(year, month, d);
+    const day = document.createElement("div");
+    day.className = "day";
+    day.textContent = d;
+
+    if (date.getDay() === 0 || date.getDay() === 6) {
+      day.classList.add("weekend");
+    }
+
+    const today = new Date();
+    if (date.toDateString() === today.toDateString()) {
+      day.classList.add("today");
+    }
+
+    if (selectedDate &&
+        date.toDateString() === selectedDate.toDateString()) {
+      day.classList.add("selected");
+    }
+
+    day.onclick = () => selectDay(date);
+    calendar.appendChild(day);
+  }
+}
+
+function changeMonth(amount) {
+  current.setMonth(current.getMonth() + amount);
+  renderCalendar();
+}
+
+function selectDay(date) {
+  selectedDate = date;
+  document.getElementById("selectedTitle").textContent =
+    date.toLocaleDateString("ro-RO", {
+      weekday: "long", day: "numeric",
+      month: "long", year: "numeric"
+    });
+
+  document.getElementById("selectedInfo").textContent =
+    "Nu există încă activități înregistrate pentru această zi.";
+
+  renderCalendar();
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+  const dark = document.body.classList.contains("dark");
+  localStorage.setItem("tureTheme", dark ? "dark" : "light");
+  document.getElementById("themeButton").textContent =
+    dark ? "☀" : "☾";
+}
+
+if (localStorage.getItem("tureTheme") === "dark") {
+  document.body.classList.add("dark");
+  document.getElementById("themeButton").textContent = "☀";
+}
+
+renderCalendar();
+</script>
+</body>
+</html>
