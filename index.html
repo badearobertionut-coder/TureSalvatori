@@ -111,6 +111,8 @@ button {
   font-weight: bold;
 }
 
+/* ZILE CALENDAR */
+
 .day {
   min-height: 60px;
   border-radius: 9px;
@@ -121,8 +123,13 @@ button {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+
+.day:active {
+  transform: scale(.96);
 }
 
 .day.weekend {
@@ -131,6 +138,7 @@ button {
 
 .day.today {
   outline: 2px solid #1769aa;
+  outline-offset: -2px;
 }
 
 .day.empty {
@@ -139,18 +147,39 @@ button {
   cursor: default;
 }
 
+/* NUMARUL ZILEI */
+
 .day-number {
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
 }
+
+/* CODUL ACTIVITATII */
 
 .activity-tag {
   color: white;
-  border-radius: 4px;
-  padding: 3px 4px;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: bold;
+  line-height: 1.2;
+  padding: 2px 3px;
   max-width: 100%;
   overflow: hidden;
+}
+
+/* ZI CU ACTIVITATE */
+
+.day.has-activity {
+  border-color: transparent;
+  color: white;
+}
+
+.day.has-activity .day-number {
+  color: white;
+}
+
+.day.has-activity .activity-tag {
+  color: white;
 }
 
 .section-title {
@@ -163,6 +192,8 @@ button {
   color: var(--muted);
   line-height: 1.5;
 }
+
+/* LEGENDA */
 
 .legend {
   display: grid;
@@ -191,7 +222,7 @@ button {
   flex-shrink: 0;
 }
 
-/* FUNDALUL PANOUlUI */
+/* FUNDAL PANOU */
 
 .panel-overlay {
   position: fixed;
@@ -438,7 +469,6 @@ const months = [
 
 let current = new Date();
 let selectedDate = null;
-
 let entries = {};
 
 try {
@@ -457,6 +487,8 @@ function dateKey(date) {
 function getActivity(code) {
   return activities.find(activity => activity.code === code);
 }
+
+/* AFISARE CALENDAR */
 
 function renderCalendar() {
   const year = current.getFullYear();
@@ -492,19 +524,28 @@ function renderCalendar() {
       day.classList.add("today");
     }
 
+    /* NUMARUL ZILEI */
+
     const number = document.createElement("span");
     number.className = "day-number";
     number.textContent = dayNumber;
     day.appendChild(number);
 
+    /* ACTIVITATEA SELECTATA */
+
     if(entries[key]) {
       const activity = getActivity(entries[key].type);
 
       if(activity) {
+        day.classList.add("has-activity");
+
+        /* Toata caseta primeste culoarea activitatii */
+        day.style.backgroundColor = activity.color;
+
         const tag = document.createElement("span");
         tag.className = "activity-tag";
-        tag.style.background = activity.color;
         tag.textContent = activity.code;
+
         day.appendChild(tag);
       }
     }
@@ -514,6 +555,8 @@ function renderCalendar() {
     calendar.appendChild(day);
   }
 }
+
+/* LEGENDA */
 
 function renderLegend() {
   const legend = document.getElementById("legend");
@@ -538,6 +581,8 @@ function renderLegend() {
   });
 }
 
+/* OPTIUNI ACTIVITATI */
+
 function renderActivityChoices() {
   const grid = document.getElementById("activityGrid");
   grid.innerHTML = "";
@@ -547,6 +592,7 @@ function renderActivityChoices() {
 
   activities.forEach(activity => {
     const button = document.createElement("button");
+
     button.className = "activity-choice" +
       (existing === activity.code ? " active" : "");
 
@@ -568,8 +614,14 @@ function renderActivityChoices() {
   });
 }
 
+/* DESCHIDERE PANOU */
+
 function openPanel(date) {
-  selectedDate = new Date(date.getFullYear(),date.getMonth(),date.getDate());
+  selectedDate = new Date(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
 
   document.getElementById("panelDate").textContent =
     selectedDate.toLocaleDateString("ro-RO", {
@@ -587,6 +639,8 @@ function openPanel(date) {
   document.body.style.overflow = "hidden";
 }
 
+/* INCHIDERE PANOU */
+
 function closePanel() {
   document.getElementById("panelOverlay").classList.remove("show");
   document.getElementById("activityPanel").classList.remove("show");
@@ -596,6 +650,8 @@ function closePanel() {
   selectedDate = null;
 }
 
+/* SALVARE ACTIVITATE */
+
 function saveActivity(type) {
   if(!selectedDate) return;
 
@@ -603,11 +659,16 @@ function saveActivity(type) {
 
   entries[key] = {type:type};
 
-  localStorage.setItem("tureEntries",JSON.stringify(entries));
+  localStorage.setItem(
+    "tureEntries",
+    JSON.stringify(entries)
+  );
 
   closePanel();
   renderCalendar();
 }
+
+/* STERGERE ACTIVITATE */
 
 function deleteActivity() {
   if(!selectedDate) return;
@@ -622,12 +683,17 @@ function deleteActivity() {
   if(confirm("Ștergi activitatea din această zi?")) {
     delete entries[key];
 
-    localStorage.setItem("tureEntries",JSON.stringify(entries));
+    localStorage.setItem(
+      "tureEntries",
+      JSON.stringify(entries)
+    );
 
     closePanel();
     renderCalendar();
   }
 }
+
+/* SCHIMBARE LUNA */
 
 function changeMonth(amount) {
   current.setDate(1);
@@ -635,12 +701,17 @@ function changeMonth(amount) {
   renderCalendar();
 }
 
+/* MOD INTUNECAT */
+
 function toggleTheme() {
   document.body.classList.toggle("dark");
 
   const dark = document.body.classList.contains("dark");
 
-  localStorage.setItem("tureTheme",dark ? "dark" : "light");
+  localStorage.setItem(
+    "tureTheme",
+    dark ? "dark" : "light"
+  );
 
   document.getElementById("themeButton").textContent =
     dark ? "☀" : "☾";
@@ -653,11 +724,13 @@ function loadTheme() {
   }
 }
 
+/* INITIALIZARE */
+
 loadTheme();
 renderCalendar();
 renderLegend();
+
 </script>
 
 </body>
-    </html>
-  
+</html>
