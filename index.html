@@ -132,6 +132,14 @@ body.dark #activityToggle[aria-expanded=true]{background:#314b68;border-color:#6
 #activityToggle:focus-visible{outline:2px solid #518bca;outline-offset:3px}
 #legend{margin-top:7px}
 #legend[hidden]{display:none}
+#total .tnlTitle{font-size:15px;margin-bottom:10px}
+#stats .sdslCard{border-radius:11px;padding:8px 9px;background:var(--bg)}
+#stats .sdslCard.ok{background:#22b77c18}
+#stats .sdslCard.over{background:#ff404019}
+#stats .sdslCard.limit{background:#ff98001c}
+#stats .sdslCard small,#stats .sdslCard em{display:block;color:inherit}
+#stats .sdslCard em{font-size:12px;line-height:1.35;height:auto;white-space:normal}
+#stats .sdslCap{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
 </style>
 <main><header class="appHeader"><div class="appBrand">
 <svg class="appCrest" viewBox="0 0 42 46" width="36" height="39" aria-hidden="true" focusable="false">
@@ -144,7 +152,7 @@ body.dark #activityToggle[aria-expanded=true]{background:#314b68;border-color:#6
 <article id="total"></article>
 <div id="leaveMonthly" hidden><div class="leaveHeading"><h3>Concedii în luna aceasta</h3><button id="leaveJump">Total din pontaj</button></div><div class="leaveFields"><label id="rateLabelCO">C.O.<small id="rateCountCO"></small><select id="rateCO" aria-label="Ore pe zi pentru C.O."><option value="">Ore/zi?</option><option value="8">8 h/zi</option><option value="6">6 h/zi</option><option value="4">4 h/zi</option></select></label><label id="rateLabelCOS">C.O.S.<small id="rateCountCOS"></small><select id="rateCOS" aria-label="Ore pe zi pentru C.O.S."><option value="">Ore/zi?</option><option value="8">8 h/zi</option><option value="6">6 h/zi</option><option value="4">4 h/zi</option></select></label><label id="rateLabelCM">C.M.<small id="rateCountCM"></small><select id="rateCM" aria-label="Ore pe zi pentru C.M."><option value="">Ore/zi?</option><option value="8">8 h/zi</option><option value="6">6 h/zi</option><option value="4">4 h/zi</option></select></label></div><label id="coScopeLabel">Zile de C.O. luate în calcul în luna aceasta<select id="coScope"><option value="all">Toate zilele marcate, inclusiv weekend</option><option value="work">Doar zilele lucrătoare marcate</option></select></label><p id="adjustedSummary"></p><p id="leaveWarning" hidden></p></div>
 <div id="status" role="status"></div><section id="cal"><div class="row"><h3 id="titleCal">Calendar</h3><button id="undo" aria-label="Înapoi: anulează ultima modificare">Înapoi</button></div><p id="hint"></p><nav id="calendarNav" aria-label="Navigare în calendar"><button id="prev" aria-label="Luna anterioară">‹</button><div><select id="month" aria-label="Luna"></select><select id="year" aria-label="Anul"></select></div><button id="next" aria-label="Luna următoare">›</button></nav><div class="week"><b>Lu</b><b>Ma</b><b>Mi</b><b>Jo</b><b>Vi</b><b>Sâ</b><b>Du</b></div><div id="grid"></div><div id="quickClip" hidden><strong id="quickClipCount" role="status"></strong><button id="quickCopy" disabled>Copiere</button><button id="quickPaste" disabled>Lipire</button><button type="button" id="quickCancel" aria-label="Anulează selecția">Anulează</button></div><div class="row" id="quick"><b id="chosen">Activități</b><button id="detailsBtn" disabled>Detalii și fracții</button></div><div id="bulkActions"><button class="red" id="edit" aria-pressed="false">Editați</button><button id="quickDelete" disabled>Șterge</button></div><button type="button" id="activityToggle" aria-expanded="false" aria-controls="legend"><span>MODIFICĂ</span><strong>Ture</strong></button><div id="legend" hidden></div><p><span style="color:#ed9224">●</span> Sărbătoare legală　<span class="weekend"> Weekend </span> <small class="weekendCode">SDSL = weekend, sărbători legale și alte zile nelucrătoare oficiale</small></p><details open><summary id="hs"></summary><small id="holidays"></small></details></section>
-<section><h3>Orele lunii</h3><div class="stats" id="stats"></div><p id="monthNext"></p><details><summary>Cum se calculează?</summary><p>Norma este de 8 ore de luni până vineri, fără sărbătorile legale din România. Paștele și Rusaliile urmează calendarul ortodox. Liber, C.O., C.O.S. și CM sunt marcaje fără ore lucrate. Nu modifică norma de bază.</p><p>Plafonul de planificare este 40% din norma lunii, înainte de ajustarea orelor de concediu. La plafon se adună orele din weekend, sărbători legale și alte zile nelucrătoare oficiale, fără dublare. Turele care trec de miezul nopții se împart între date. Dacă unitatea îți comunică altă normă sau alte zile nelucrătoare, le poți introduce în Setări. Calcul orientativ pentru planificare, nu pentru salarizare.</p></details></section><section id="annual" aria-labelledby="annualTitle">
+<section><h3>Timp normal de lucru</h3><div class="stats" id="stats"></div><p id="monthNext"></p><details><summary>Cum se calculează?</summary><p>Norma este de 8 ore de luni până vineri, fără sărbătorile legale din România. Paștele și Rusaliile urmează calendarul ortodox. Liber, C.O., C.O.S. și CM sunt marcaje fără ore lucrate. Nu modifică norma de bază.</p><p>Plafonul de planificare este 40% din norma lunii, înainte de ajustarea orelor de concediu. La plafon se adună orele din weekend, sărbători legale și alte zile nelucrătoare oficiale, fără dublare. Turele care trec de miezul nopții se împart între date. Dacă unitatea îți comunică altă normă sau alte zile nelucrătoare, le poți introduce în Setări. Calcul orientativ pentru planificare, nu pentru salarizare.</p></details></section><section id="annual" aria-labelledby="annualTitle">
 <div class="row"><h3 id="annualTitle">Bilanț anual</h3><b id="annualYear"></b></div>
 <div class="annualSummary"><div><small>Sold din calendar</small><strong id="annualBalance"></strong></div><div><small>Sold estimativ din calendar</small><strong id="annualEstimated"></strong></div><div class="annualWeekendWide"><small>Total ore în calendar</small><strong id="annualTotal"></strong></div><div class="annualWeekendWide"><small>Ore de weekend</small><strong id="annualWeekend"></strong></div></div>
 <div id="annualMonths"></div>
@@ -194,7 +202,7 @@ const $=id=>document.getElementById(id),D=(y,m,d)=>new Date(y,m,d,12),key=d=>[d.
 let y=now.getFullYear(),m=now.getMonth(),db={},dark=false,undoHistory=[],clip=null,bulkReady=false,clipboardPrompt=false,editing=false,selected=new Set(),drag=null,monthSwipe=null,touchSwipe=null,suppressGridClick=false,days=[]
 try{db=JSON.parse(localStorage.tsData||'{}');dark=localStorage.tsTheme==='true'}catch{}
 try{const history=JSON.parse(localStorage.tsUndoV11||'[]');if(Array.isArray(history))undoHistory=history}catch{}
-function save(){try{localStorage.tsData=JSON.stringify(db);localStorage.tsTheme=dark;$('save').textContent='Salvare locală pe acest dispozitiv · TureSalvatori v26'}catch{$('save').textContent='Salvarea este blocată. Datele se pierd la închidere.'}}
+function save(){try{localStorage.tsData=JSON.stringify(db);localStorage.tsTheme=dark;$('save').textContent='Salvare locală pe acest dispozitiv · TureSalvatori v27'}catch{$('save').textContent='Salvarea este blocată. Datele se pierd la închidere.'}}
 function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀':'☾';$('theme').ariaLabel=dark?'Activează modul luminos':'Activează modul întunecat';save()}
 $('theme').onclick=()=>{dark=!dark;theme()};theme()
 const cache={}
@@ -278,7 +286,7 @@ function rosterShifts(config,from,to){
  return shifts;
 }
 function isSdslDay(d,bHoliday=holiday(d)){return we(d)||Boolean(bHoliday)||(specialDays[monthKey(d)]||[]).includes(key(d))}
- function sdslForShift(d,s,h){
+function sdslForShift(d,s,h){
  let cursor=s*60,left=Math.round(h*60),sum=0;
  while(left>0){
   const offset=Math.floor(cursor/1440), day=add(d,offset),piece=Math.min(left,1440-(cursor-offset*1440));
@@ -286,6 +294,30 @@ function isSdslDay(d,bHoliday=holiday(d)){return we(d)||Boolean(bHoliday)||(spec
   cursor+=piece;left-=piece;
  }
  return sum/60;
+}
+function plannedRosterSdsl(first){
+ const config=rosterByMonth[monthKey(first)];
+  if(!config?.anchor||(!patterns[config.pattern]&&config.pattern!=='8h'))return null;
+ const end=D(first.getFullYear(),first.getMonth()+1,1);
+ let sum=0;
+ for(const {d,s,h} of rosterShifts(config,first,end))sum+=sdslForShift(d,s,h);
+ const prev=add(first,-1),prevConfig=rosterByMonth[monthKey(prev)];
+ if(prevConfig&&isSdslDay(first))
+   for(const {s,h} of rosterShifts(prevConfig,prev,first))sum+=Math.max(0,s+h-24);
+ return sum;
+}
+const wholeSdsl=n=>(Math.abs(n-Math.round(n))<1e-8?'':'≈ ')+Math.round(n)+' h';
+function sdslNotice(actual,cap){
+ const delta=actual-cap;
+ if(delta>1e-8){
+   const amount=Math.ceil(delta-1e-8)+' h';
+   return {tone:'over',note:'(+'+amount+' peste plafon)',tip:'Redu SDSL cu '+amount+'.'};
+ }
+ if(delta< -1e-8){
+   const whole=Math.floor(-delta+1e-8);
+   return {tone:'ok',note:'(mai ai '+(whole?whole+' h':'sub 1 h')+')',tip:whole?'Mai poți planifica '+whole+' h SDSL.':'Mai poți planifica sub 1 h SDSL.'};
+ }
+ return {tone:'limit',note:'(plafon atins)',tip:'Ai atins plafonul SDSL.'};
 }
 const lastUndo=()=>undoHistory.at(-1);
 function persistHistory(){
@@ -541,11 +573,11 @@ function renderAnnual(){
   const name=$('month').options[i].text;
   if(t.marked.size){
    return '<div class="annualMonth annualDual"><div class="annualSide"><span>'+name+(waiting?'<sup class="annualNoteDot" aria-label="provizoriu">*</sup>':'')+'</span><b class="'+balanceColor(delta)+'">'+formatBalance(delta)+'</b></div><div class="annualSide annualSideEstimate"><span>'+name+' estimativ'+(estimatePending?'<sup class="annualNoteDot" aria-label="estimare incompletă">†</sup>':'')+'</span><b class="'+balanceColor(estimate)+'">'+formatBalance(estimate)+'</b></div></div>';
-  }
+     }
   return '<div class="annualMonth"><span>'+name+(t.tracked?'':'<small>Fără pontaj</small>')+'</span><b class="'+balanceColor(delta)+'">'+formatBalance(delta)+'</b></div>';
  });
  $('annualYear').textContent=y;
-  $('annualBalance').textContent=formatBalance(annualBalance);
+ $('annualBalance').textContent=formatBalance(annualBalance);
  $('annualBalance').className=balanceColor(annualBalance);
  $('annualEstimated').textContent=formatBalance(annualEstimated);
  $('annualEstimated').className=balanceColor(annualEstimated);
@@ -587,7 +619,7 @@ const partTitle=incoming>0
 const dayText=(i+1)+(partTitle?'<em title="'+partTitle+'">':'<em>')+label+'</em>';
 const display=shiftSdsl===null?dayText:'<span class="shiftTop">'+dayText+'</span><span class="wkdHours" title="'+sdslTitle+'">'+shiftSdsl.toLocaleString('ro-RO',{maximumFractionDigits:2})+'<span class="sdslCode">SDSL</span></span>';
 return '<button data-i="'+i+'" style="'+(i?'':'grid-column:'+((d.getDay()+6)%7+1))+'" class="'+[v?'shift a'+v.t:'',we(d)?'we':'',b?'hol':'',k===key(now)?'today':'',shiftSdsl!==null?'hasHv':''].join(' ')+'">'+display+'</button>'}).join('')
-$('total').innerHTML='<div class="row"><small>Ore planificate</small><small>Normă lunară</small></div><div class="row"><strong>'+fmt(total)+'</strong><b>'+fmt(norm)+'</b></div><progress max="'+Math.max(1,target)+'" value="'+total+'"></progress><div class="row"><small>'+(norm===automaticNorm?automaticNorm/8+' zile × 8 h':'Normă introdusă manual')+'</small><small>'+(Math.abs(total-target)<1e-8?'Normă individuală atinsă':formatBalance(total-target)+' față de norma individuală')+'</small></div>'
+$('total').innerHTML='<h3 class="tnlTitle">Timp normal de lucru (TNL)</h3><div class="row"><small>Ore planificate</small><small>TNL al lunii</small></div><div class="row"><strong>'+fmt(total)+'</strong><b>'+fmt(norm)+'</b></div><progress max="'+Math.max(1,target)+'" value="'+total+'"></progress><div class="row"><small>'+(norm===automaticNorm?automaticNorm/8+' zile × 8 h':'Normă introdusă manual')+'</small><small>'+(Math.abs(total-target)<1e-8?'TNL individual atins':formatBalance(total-target)+' față de TNL individual')+'</small></div>'
 
 $('leaveMonthly').hidden=!marked.size;
  $('coScopeLabel').hidden=!marked.has('co')||Number.isFinite(confirmed.co);
@@ -601,15 +633,18 @@ $('leaveMonthly').hidden=!marked.size;
  $('adjustedSummary').textContent='Norma lunii: '+formatTime(norm)+' − concediu: '+formatTime(credit)+' = '+formatTime(target)+(estimated.length?' normă estimată':' normă individuală');
  $('leaveWarning').hidden=!pending.length&&!invalid&&!estimated.length;
  $('leaveWarning').textContent=invalid?'Verifică orele: estimarea sau pontajul depășește norma lunii. Estimarea nu a fost scăzută.':pending.length?'Alege orele pe zi pentru '+pending.join(', ')+'. Le reținem pentru '+y+'.':estimated.length?'Estimare doar pentru luna aceasta. Orele pe zi sunt salvate pentru tot anul și pot fi schimbate în Setări.':'';
- const limit=norm*.4;
-const difference=total-target,estimateLabel=(pending.length||invalid)?'Sold provizoriu':estimated.length?'Sold estimat':'Soldul lunii';
-$('stats').innerHTML='<div><small>Normă individuală</small><b>'+formatTime(target)+'</b></div><div class="statBalance '+balanceColor(difference)+'"><small>'+estimateLabel+'</small><b>'+formatBalance(difference)+'</b></div>'+[['Ore weekend',w],['Ore în sărbători legale',s],['Ore SDSL la plafon',eligible],['Plafon: 40% din normă',limit]].map(([l,n])=>'<div><small>'+l+'</small><b>'+formatTime(n)+'</b></div>').join('');
-const balanceMinutes=Math.round(difference*60);
- $('monthNext').textContent=balanceMinutes<0?'După turele trecute în calendar, mai ai '+formatTime(-balanceMinutes/60)+' până la norma individuală.':balanceMinutes>0?'Turele din calendar depășesc norma individuală cu '+formatTime(balanceMinutes/60)+'. Verifică la pontaj dacă se compensează cu liber.':'Turele din calendar acoperă exact norma individuală.';
- const delta=Math.round((eligible-limit)*60*100)/100;
-$('status').className=delta>0?'over':delta===0?'limit':'ok';
-$('status').textContent='Ore SDSL la plafon · '+formatTime(eligible)+' / '+formatTime(limit)+' · '+(delta>0?'⚠ Atenție! Ai depășit plafonul cu '+formatTime(delta/60)+'.':delta===0?'Ai atins plafonul.':'Mai ai '+formatTime(-delta/60)+' până la plafon.');
-$('stats').children[4].className=$('status').className;
+ const limit=norm*.4, baseline=plannedRosterSdsl(days[0]), sdsl=sdslNotice(eligible,limit);
+ const difference=total-target,balanceMinutes=Math.round(difference*60);
+ const balanceLabel=balanceMinutes>0?'Ore peste TNL':balanceMinutes<0?'Ore de completat':'TNL acoperit';
+ const estimateLabel=(pending.length||invalid)?' · provizoriu':estimated.length?' · estimativ':'';
+ $('stats').innerHTML='<div><small>Timp normal de lucru</small><b>'+formatTime(target)+'</b></div>'
+  +'<div class="statBalance '+balanceColor(difference)+'"><small>'+balanceLabel+estimateLabel+'</small><b>'+formatBalance(difference)+'</b></div>'
+  +'<div class="sdslCard"><small>Ore SDSL totale</small><b>'+(baseline===null?'—':wholeSdsl(baseline))+'</b><em>'+(baseline===null?'Alege programul în Setări':'Din rotația ta de bază')+'</em></div>'
+  +'<div class="sdslCard '+sdsl.tone+'" title="Diferența se afișează în ore întregi: depășirea în sus, timpul disponibil în jos."><small>Ore SDSL din turele tale</small><b>'+wholeSdsl(eligible)+'</b><em>'+sdsl.note+'</em></div>'
+  +'<div class="sdslCap"><small>Plafon SDSL · 40% din TNL</small><b>'+wholeSdsl(limit)+'</b></div>';
+ $('monthNext').textContent=balanceMinutes<0?'După turele trecute în calendar, mai ai '+formatTime(-balanceMinutes/60)+' până la TNL individual.':balanceMinutes>0?'Turele din calendar depășesc TNL individual cu '+formatTime(balanceMinutes/60)+'. Verifică la pontaj dacă se compensează cu liber.':'Turele din calendar acoperă exact TNL individual.';
+ $('status').className=sdsl.tone;
+ $('status').textContent='SDSL · '+sdsl.tip;
 $('hs').textContent=(exceptions.size?'Zile nelucrătoare (':'Sărbători legale (')+hs.length+')';$('holidays').innerHTML=hs.join('<br>')||'Nicio sărbătoare legală.';paint();renderAnnual()}
 function paint(){
  $('grid').classList.toggle('edit',editing);
