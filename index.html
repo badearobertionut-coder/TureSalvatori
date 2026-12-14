@@ -142,8 +142,8 @@ body.dark #activityToggle[aria-expanded=true]{background:#314b68;border-color:#6
 #monthlySummary .monthlyTnl td,#monthlySummary .monthlyCap td{font-size:15px}
 #monthlySummary .monthlySdsl td{font-size:26px;letter-spacing:-.03em}
 #sdslAction{margin:10px 11px;padding:8px 10px;border-radius:9px;font-size:14px;font-weight:750}
-#sdslDetails{padding:2px 11px 9px;border-top:1px solid var(--line)}
-#sdslDetails summary{color:var(--ink);font-weight:700}
+#sdslDetails,#capDetails{padding:2px 11px 9px;border-top:1px solid var(--line)}
+#sdslDetails summary,#capDetails summary{color:var(--ink);font-weight:700}
 #sdslDetails strong{color:var(--ink)}
 </style>
 <main><header class="appHeader"><div class="appBrand">
@@ -163,13 +163,14 @@ body.dark #activityToggle[aria-expanded=true]{background:#314b68;border-color:#6
 <table aria-label="Rezumatul orelor lunii"><tbody>
 <tr class="monthlyTnl"><th scope="row">TNL al lunii</th><td id="monthlyTnlValue"></td></tr>
 <tr class="monthlyTnl"><th scope="row">SDSL Tură</th><td id="monthlySdslRoster"></td></tr>
-<tr class="monthlyCap"><th scope="row">Plafon SDSL (40%)</th><td id="monthlySdslCap"></td></tr>
+<tr class="monthlyCap"><th scope="row">Plafon SDSL (max. 40%)</th><td id="monthlySdslCap"></td></tr>
 <tr class="monthlySdsl"><th scope="row">Ore SDSL planificate</th><td id="monthlySdslValue"></td></tr>
 </tbody></table>
 <p id="sdslAction" role="status"></p>
 <details id="sdslDetails"><summary>Detalii SDSL</summary><p><strong>SDSL Tură</strong> arată orele din rotația de bază, înainte de libere. Plafonul se compară doar cu orele SDSL planificate.</p><p>SDSL include orele de sâmbătă, duminică, sărbători legale și alte zile nelucrătoare oficiale, numărate o singură dată.</p></details>
+<details id="capDetails"><summary>Detalii calcul plafon</summary><p id="capCalculation"></p><p>Aplicația alege cel mai mare multiplu de 8 h care nu depășește 40% din TNL al lunii, înainte de ajustarea pentru concedii.</p></details>
 </div>
-<p id="monthlyAdjusted" hidden><span id="monthlyAdjustedLabel">TNL după concedii</span>: <strong id="monthlyAdjustedValue"></strong></p><p id="monthNext"></p><details><summary>Cum se calculează?</summary><p>Norma este de 8 ore de luni până vineri, fără sărbătorile legale din România. Paștele și Rusaliile urmează calendarul ortodox. Liber, C.O., C.O.S. și CM sunt marcaje fără ore lucrate. Nu modifică norma de bază.</p><p>Plafonul de planificare este 40% din norma lunii, înainte de ajustarea orelor de concediu. La plafon se adună orele din weekend, sărbători legale și alte zile nelucrătoare oficiale, fără dublare. Turele care trec de miezul nopții se împart între date. Dacă unitatea îți comunică altă normă sau alte zile nelucrătoare, le poți introduce în Setări. Calcul orientativ pentru planificare, nu pentru salarizare.</p></details></section><section id="annual" aria-labelledby="annualTitle">
+<p id="monthlyAdjusted" hidden><span id="monthlyAdjustedLabel">TNL după concedii</span>: <strong id="monthlyAdjustedValue"></strong></p><p id="monthNext"></p><details><summary>Cum se calculează?</summary><p>Norma este de 8 ore de luni până vineri, fără sărbătorile legale din România. Paștele și Rusaliile urmează calendarul ortodox. Liber, C.O., C.O.S. și CM sunt marcaje fără ore lucrate. Nu modifică norma de bază.</p><p>Plafonul practic din aplicație este cel mai mare multiplu de 8 h care nu depășește 40% din norma lunii înainte de ajustarea pentru concedii. La plafon se adună orele din weekend, sărbători legale și alte zile nelucrătoare oficiale, fără dublare. Turele care trec de miezul nopții se împart între date. Dacă unitatea îți comunică altă normă sau alte zile nelucrătoare, le poți introduce în Setări. Calcul orientativ pentru planificare, nu pentru salarizare.</p></details></section><section id="annual" aria-labelledby="annualTitle">
 <div class="row"><h3 id="annualTitle">Bilanț anual</h3><b id="annualYear"></b></div>
 <div class="annualSummary"><div><small>Sold din calendar</small><strong id="annualBalance"></strong></div><div><small>Sold estimativ din calendar</small><strong id="annualEstimated"></strong></div><div class="annualWeekendWide"><small>Total ore în calendar</small><strong id="annualTotal"></strong></div><div class="annualWeekendWide"><small>Ore de weekend</small><strong id="annualWeekend"></strong></div></div>
 <div id="annualMonths"></div>
@@ -181,7 +182,7 @@ body.dark #activityToggle[aria-expanded=true]{background:#314b68;border-color:#6
 <li><strong>Norma lunii.</strong> Aplicația pornește de la 8 ore × zilele de luni până vineri, fără sărbătorile legale. Dacă unitatea comunică altă normă, poți introduce valoarea ei în Setări.</li>
 <li><strong>Norma individuală.</strong> Norma lunii minus orele de C.O., C.O.S. și C.M. Pentru estimarea de C.O., o zi luată în calcul valorează 8 ore, indiferent de durata turei. Alegi pentru luna respectivă dacă se numără toate zilele marcate cu C.O. sau doar cele lucrătoare marcate. Alegerea este o ipoteză de planificare, nu o regulă legală de pontaj. La C.O.S. și C.M. se numără zilele lucrătoare marcate și se aplică 8, 6 sau 4 ore pe zi, după alegerea salvată pentru anul respectiv. Poți introduce totalul confirmat de unitate în locul estimării. Orele de concediu nu se adaugă la orele lucrate.</li>
 <li><strong>Soldul lunar și anual.</strong> Orele înregistrate în calendar minus norma individuală. În bilanț, soldul din calendar folosește doar ajustările de concediu confirmate din pontaj; soldul estimativ include și ajustările calculate după marcaje. Lunile cu concediu afișează ambele valori, pe același rând.</li>
-<li><strong>Weekend și plafon.</strong> Turele care trec de miezul nopții se împart între date. Calculul tratează sâmbăta și duminica drept weekend și adună separat, pentru plafon, orele din sărbători și celelalte zile nelucrătoare oficiale introduse în Setări. O dată care este și weekend, și sărbătoare se numără o singură dată. Plafonul este 40% din norma lunii, înainte de ajustarea concediilor; aplicația nu îl reduce automat.</li>
+<li><strong>Weekend și plafon.</strong> Turele care trec de miezul nopții se împart între date. Calculul tratează sâmbăta și duminica drept weekend și adună separat, pentru plafon, orele din sărbători și celelalte zile nelucrătoare oficiale introduse în Setări. O dată care este și weekend, și sărbătoare se numără o singură dată. Pentru planificare, aplicația ia 40% din norma lunii înainte de ajustarea concediilor și coboară la cel mai apropiat multiplu de 8 h, fără a-l depăși. Dacă rezultatul este deja multiplu de 8 h, rămâne neschimbat.</li>
 </ol>
 <ul>
 <li><a href="https://legislatie.just.ro/Public/DetaliiDocument/128647" target="_blank" rel="noopener noreferrer">Codul muncii, art. 139</a>: lista sărbătorilor legale folosită de calendar.</li>
@@ -219,7 +220,7 @@ const $=id=>document.getElementById(id),D=(y,m,d)=>new Date(y,m,d,12),key=d=>[d.
 let y=now.getFullYear(),m=now.getMonth(),db={},dark=false,undoHistory=[],clip=null,bulkReady=false,clipboardPrompt=false,editing=false,selected=new Set(),drag=null,monthSwipe=null,touchSwipe=null,suppressGridClick=false,days=[]
 try{db=JSON.parse(localStorage.tsData||'{}');dark=localStorage.tsTheme==='true'}catch{}
 try{const history=JSON.parse(localStorage.tsUndoV11||'[]');if(Array.isArray(history))undoHistory=history}catch{}
-function save(){try{localStorage.tsData=JSON.stringify(db);localStorage.tsTheme=dark;$('save').textContent='Salvare locală pe acest dispozitiv · TureSalvatori v30'}catch{$('save').textContent='Salvarea este blocată. Datele se pierd la închidere.'}}
+function save(){try{localStorage.tsData=JSON.stringify(db);localStorage.tsTheme=dark;$('save').textContent='Salvare locală pe acest dispozitiv · TureSalvatori v31'}catch{$('save').textContent='Salvarea este blocată. Datele se pierd la închidere.'}}
 function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀':'☾';$('theme').ariaLabel=dark?'Activează modul luminos':'Activează modul întunecat';save()}
 $('theme').onclick=()=>{dark=!dark;theme()};theme()
 const cache={}
@@ -285,10 +286,10 @@ function rosterShifts(config,from,to){
  const anchorDay=dateKey(support[0]),[hh,mm]=support[1].split(':').map(Number);
  const hour=hh+mm/60;
  if(!Number.isFinite(hour)||!Number.isFinite(ordinal(anchorDay)))return [];
- if(config.pattern==='8h'){
+  if(config.pattern==='8h'){
   const shifts=[];
   for(let d=anchorDay>from?anchorDay:from;d<to;d=add(d,1)){
-      if(work(d)&&!(specialDays[monthKey(d)]||[]).includes(key(d)))shifts.push({d,s:hour,h:8});
+   if(work(d)&&!(specialDays[monthKey(d)]||[]).includes(key(d)))shifts.push({d,s:hour,h:8});
   }
   return shifts;
  }
@@ -584,9 +585,9 @@ function renderAnnual(){
  const months=Array.from({length:12},(_,i)=>{
   const t=monthlyHours(y,i),delta=t.tracked?t.total-t.confirmedTarget:0;
   const estimate=t.tracked?t.total-t.target:0,waiting=t.provisionalAnnual,estimatePending=t.pending.length||t.invalid;
-    if(waiting)provisional=true;
+  if(waiting)provisional=true;
   if(estimatePending)incomplete=true;
-  annualBalance+=delta;annualEstimated+=estimate;annualTotal+=t.total;weekends+=t.w;
+    annualBalance+=delta;annualEstimated+=estimate;annualTotal+=t.total;weekends+=t.w;
   const name=$('month').options[i].text;
   if(t.marked.size){
    return '<div class="annualMonth annualDual"><div class="annualSide"><span>'+name+(waiting?'<sup class="annualNoteDot" aria-label="provizoriu">*</sup>':'')+'</span><b class="'+balanceColor(delta)+'">'+formatBalance(delta)+'</b></div><div class="annualSide annualSideEstimate"><span>'+name+' estimativ'+(estimatePending?'<sup class="annualNoteDot" aria-label="estimare incompletă">†</sup>':'')+'</span><b class="'+balanceColor(estimate)+'">'+formatBalance(estimate)+'</b></div></div>';
@@ -650,14 +651,17 @@ $('leaveMonthly').hidden=!marked.size;
  $('adjustedSummary').textContent='Norma lunii: '+formatTime(norm)+' − concediu: '+formatTime(credit)+' = '+formatTime(target)+(estimated.length?' normă estimată':' normă individuală');
  $('leaveWarning').hidden=!pending.length&&!invalid&&!estimated.length;
  $('leaveWarning').textContent=invalid?'Verifică orele: estimarea sau pontajul depășește norma lunii. Estimarea nu a fost scăzută.':pending.length?'Alege orele pe zi pentru '+pending.join(', ')+'. Le reținem pentru '+y+'.':estimated.length?'Estimare doar pentru luna aceasta. Orele pe zi sunt salvate pentru tot anul și pot fi schimbate în Setări.':'';
- const limit=norm*.4, baseline=plannedRosterSdsl(days[0]), sdsl=sdslNotice(eligible,limit);
+ // Un bloc de 8 h la plafon corespunde la 20 h din norma de bază.
+ const limit=Math.floor(norm/20)*8, baseline=plannedRosterSdsl(days[0]), sdsl=sdslNotice(eligible,limit);
  const balanceMinutes=Math.round((total-target)*60);
  $('monthlyTnlValue').textContent=formatTime(norm);
  $('monthlyAdjusted').hidden=Math.abs(norm-target)<1e-8;
  $('monthlyAdjustedLabel').textContent=estimated.length?'TNL estimat după concedii':'TNL după concedii';
  $('monthlyAdjustedValue').textContent=formatTime(target);
  $('monthlySdslValue').textContent=wholeSdsl(eligible);
- $('monthlySdslCap').textContent=wholeSdsl(limit);
+ $('monthlySdslCap').textContent=limit+' h';
+ const capNumber=n=>n.toLocaleString('ro-RO',{maximumFractionDigits:4});
+ $('capCalculation').textContent=capNumber(norm)+' h × 40% = '+capNumber(norm*.4)+' h. Plafon folosit: '+limit+' h.';
  $('sdslAction').className=sdsl.tone;
  $('sdslAction').textContent=sdsl.tip;
  $('monthlySdslRoster').textContent=baseline===null?'—':wholeSdsl(baseline);
