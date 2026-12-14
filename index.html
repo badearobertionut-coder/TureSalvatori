@@ -55,7 +55,8 @@ dialog{margin:auto auto 0;border-radius:22px 22px 0 0;padding-bottom:calc(16px +
 
 #grid{touch-action:pan-y pinch-zoom}
 #grid.edit{touch-action:none}
-#grid button.shift.hasHv{border-bottom:0;overflow:hidden;padding:0}
+#grid button.hasHv{border-bottom:0;overflow:hidden;padding:0;height:59px}
+#grid button.we.shift.hasHv{border-bottom:0}
 #grid .shiftTop{position:absolute;inset:0 0 25%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.04}
 #grid .shiftTop em{height:auto;line-height:1;margin-top:3px}
 #grid .hasHv .wkdHours{position:absolute;inset:auto 0 0;height:25%;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;font-size:10px;font-weight:800;line-height:1}
@@ -122,6 +123,15 @@ body.dark #grid .wkdHours .sdslCode{color:#174c95}
 #quickClip strong{font-size:12px;line-height:1.2}
 #quickClip button{font-size:12px;padding:6px 7px;min-height:44px}
 #quickCancel{font-weight:750}
+#activityToggle{width:100%;margin:3px 0 0;min-height:54px;display:grid;place-content:center;gap:2px;text-align:center;background:#e8eff7;color:#213b57;border-color:#cddbea;border-radius:12px}
+#activityToggle span{font-size:11px;font-weight:800;letter-spacing:.11em}
+#activityToggle strong{font-size:16px;line-height:1.15}
+#activityToggle[aria-expanded=true]{background:#dae6f3;border-color:#91abc5}
+body.dark #activityToggle{background:#263950;color:#e5efff;border-color:#3e5470}
+body.dark #activityToggle[aria-expanded=true]{background:#314b68;border-color:#607d9a}
+#activityToggle:focus-visible{outline:2px solid #518bca;outline-offset:3px}
+#legend{margin-top:7px}
+#legend[hidden]{display:none}
 </style>
 <main><header class="appHeader"><div class="appBrand">
 <svg class="appCrest" viewBox="0 0 42 46" width="36" height="39" aria-hidden="true" focusable="false">
@@ -133,7 +143,7 @@ body.dark #grid .wkdHours .sdslCode{color:#174c95}
 
 <article id="total"></article>
 <div id="leaveMonthly" hidden><div class="leaveHeading"><h3>Concedii în luna aceasta</h3><button id="leaveJump">Total din pontaj</button></div><div class="leaveFields"><label id="rateLabelCO">C.O.<small id="rateCountCO"></small><select id="rateCO" aria-label="Ore pe zi pentru C.O."><option value="">Ore/zi?</option><option value="8">8 h/zi</option><option value="6">6 h/zi</option><option value="4">4 h/zi</option></select></label><label id="rateLabelCOS">C.O.S.<small id="rateCountCOS"></small><select id="rateCOS" aria-label="Ore pe zi pentru C.O.S."><option value="">Ore/zi?</option><option value="8">8 h/zi</option><option value="6">6 h/zi</option><option value="4">4 h/zi</option></select></label><label id="rateLabelCM">C.M.<small id="rateCountCM"></small><select id="rateCM" aria-label="Ore pe zi pentru C.M."><option value="">Ore/zi?</option><option value="8">8 h/zi</option><option value="6">6 h/zi</option><option value="4">4 h/zi</option></select></label></div><label id="coScopeLabel">Zile de C.O. luate în calcul în luna aceasta<select id="coScope"><option value="all">Toate zilele marcate, inclusiv weekend</option><option value="work">Doar zilele lucrătoare marcate</option></select></label><p id="adjustedSummary"></p><p id="leaveWarning" hidden></p></div>
-<div id="status" role="status"></div><section id="cal"><div class="row"><h3 id="titleCal">Calendar</h3><button id="undo" aria-label="Înapoi: anulează ultima modificare">Înapoi</button></div><p id="hint"></p><nav id="calendarNav" aria-label="Navigare în calendar"><button id="prev" aria-label="Luna anterioară">‹</button><div><select id="month" aria-label="Luna"></select><select id="year" aria-label="Anul"></select></div><button id="next" aria-label="Luna următoare">›</button></nav><div class="week"><b>Lu</b><b>Ma</b><b>Mi</b><b>Jo</b><b>Vi</b><b>Sâ</b><b>Du</b></div><div id="grid"></div><div id="quickClip" hidden><strong id="quickClipCount" role="status"></strong><button id="quickCopy" disabled>Copiere</button><button id="quickPaste" disabled>Lipire</button><button type="button" id="quickCancel" aria-label="Anulează selecția">Anulează</button></div><div class="row" id="quick"><b id="chosen">Activități</b><button id="detailsBtn" disabled>Detalii și fracții</button></div><div id="bulkActions"><button class="red" id="edit" aria-pressed="false">Editați</button><button id="quickDelete" disabled>Șterge</button></div><div id="legend"></div><p><span style="color:#ed9224">●</span> Sărbătoare legală　<span class="weekend"> Weekend </span> <small class="weekendCode">SDSL = weekend, sărbători legale și alte zile nelucrătoare oficiale</small></p><details open><summary id="hs"></summary><small id="holidays"></small></details></section>
+<div id="status" role="status"></div><section id="cal"><div class="row"><h3 id="titleCal">Calendar</h3><button id="undo" aria-label="Înapoi: anulează ultima modificare">Înapoi</button></div><p id="hint"></p><nav id="calendarNav" aria-label="Navigare în calendar"><button id="prev" aria-label="Luna anterioară">‹</button><div><select id="month" aria-label="Luna"></select><select id="year" aria-label="Anul"></select></div><button id="next" aria-label="Luna următoare">›</button></nav><div class="week"><b>Lu</b><b>Ma</b><b>Mi</b><b>Jo</b><b>Vi</b><b>Sâ</b><b>Du</b></div><div id="grid"></div><div id="quickClip" hidden><strong id="quickClipCount" role="status"></strong><button id="quickCopy" disabled>Copiere</button><button id="quickPaste" disabled>Lipire</button><button type="button" id="quickCancel" aria-label="Anulează selecția">Anulează</button></div><div class="row" id="quick"><b id="chosen">Activități</b><button id="detailsBtn" disabled>Detalii și fracții</button></div><div id="bulkActions"><button class="red" id="edit" aria-pressed="false">Editați</button><button id="quickDelete" disabled>Șterge</button></div><button type="button" id="activityToggle" aria-expanded="false" aria-controls="legend"><span>MODIFICĂ</span><strong>Ture</strong></button><div id="legend" hidden></div><p><span style="color:#ed9224">●</span> Sărbătoare legală　<span class="weekend"> Weekend </span> <small class="weekendCode">SDSL = weekend, sărbători legale și alte zile nelucrătoare oficiale</small></p><details open><summary id="hs"></summary><small id="holidays"></small></details></section>
 <section><h3>Orele lunii</h3><div class="stats" id="stats"></div><p id="monthNext"></p><details><summary>Cum se calculează?</summary><p>Norma este de 8 ore de luni până vineri, fără sărbătorile legale din România. Paștele și Rusaliile urmează calendarul ortodox. Liber, C.O., C.O.S. și CM sunt marcaje fără ore lucrate. Nu modifică norma de bază.</p><p>Plafonul de planificare este 40% din norma lunii, înainte de ajustarea orelor de concediu. La plafon se adună orele din weekend, sărbători legale și alte zile nelucrătoare oficiale, fără dublare. Turele care trec de miezul nopții se împart între date. Dacă unitatea îți comunică altă normă sau alte zile nelucrătoare, le poți introduce în Setări. Calcul orientativ pentru planificare, nu pentru salarizare.</p></details></section><section id="annual" aria-labelledby="annualTitle">
 <div class="row"><h3 id="annualTitle">Bilanț anual</h3><b id="annualYear"></b></div>
 <div class="annualSummary"><div><small>Sold din calendar</small><strong id="annualBalance"></strong></div><div><small>Sold estimativ din calendar</small><strong id="annualEstimated"></strong></div><div class="annualWeekendWide"><small>Total ore în calendar</small><strong id="annualTotal"></strong></div><div class="annualWeekendWide"><small>Ore de weekend</small><strong id="annualWeekend"></strong></div></div>
@@ -184,7 +194,7 @@ const $=id=>document.getElementById(id),D=(y,m,d)=>new Date(y,m,d,12),key=d=>[d.
 let y=now.getFullYear(),m=now.getMonth(),db={},dark=false,undoHistory=[],clip=null,bulkReady=false,clipboardPrompt=false,editing=false,selected=new Set(),drag=null,monthSwipe=null,touchSwipe=null,suppressGridClick=false,days=[]
 try{db=JSON.parse(localStorage.tsData||'{}');dark=localStorage.tsTheme==='true'}catch{}
 try{const history=JSON.parse(localStorage.tsUndoV11||'[]');if(Array.isArray(history))undoHistory=history}catch{}
-function save(){try{localStorage.tsData=JSON.stringify(db);localStorage.tsTheme=dark;$('save').textContent='Salvare locală pe acest dispozitiv · TureSalvatori v23'}catch{$('save').textContent='Salvarea este blocată. Datele se pierd la închidere.'}}
+function save(){try{localStorage.tsData=JSON.stringify(db);localStorage.tsTheme=dark;$('save').textContent='Salvare locală pe acest dispozitiv · TureSalvatori v26'}catch{$('save').textContent='Salvarea este blocată. Datele se pierd la închidere.'}}
 function theme(){document.body.classList.toggle('dark',dark);$('theme').textContent=dark?'☀':'☾';$('theme').ariaLabel=dark?'Activează modul luminos':'Activează modul întunecat';save()}
 $('theme').onclick=()=>{dark=!dark;theme()};theme()
 const cache={}
@@ -203,6 +213,12 @@ names.forEach((s,i)=>$('type').add(new Option(s,i)))
 for(let i=1;i<=24;i++)$('extraHours').add(new Option(i+(i===1?' oră':' ore'),i))
 $('legend').innerHTML=names.map((n,i)=>'<button data-type="'+i+'" aria-label="'+n+'" class="a'+i+'">'+n+'</button>').join('')
 $('detailsBtn').onclick=()=>{if(selected.size){editing=false;paint();openPanel()}}
+$('activityToggle').onclick=()=>{
+ const panel=$('legend');
+ panel.hidden=!panel.hidden;
+ $('activityToggle').setAttribute('aria-expanded',String(!panel.hidden));
+ paint();
+};
 $('legend').onclick=e=>{
 let btn=e.target.closest('button');if(!btn)return
 if(!selected.size){$('hint').textContent='Selectează întâi o zi din calendar.';return}
@@ -262,11 +278,11 @@ function rosterShifts(config,from,to){
  return shifts;
 }
 function isSdslDay(d,bHoliday=holiday(d)){return we(d)||Boolean(bHoliday)||(specialDays[monthKey(d)]||[]).includes(key(d))}
-function sdslForShift(d,s,h){
+ function sdslForShift(d,s,h){
  let cursor=s*60,left=Math.round(h*60),sum=0;
  while(left>0){
   const offset=Math.floor(cursor/1440), day=add(d,offset),piece=Math.min(left,1440-(cursor-offset*1440));
-  if(isSdslDay(day))sum+=piece;
+  if(day.getMonth()===d.getMonth()&&isSdslDay(day))sum+=piece;
   cursor+=piece;left-=piece;
  }
  return sum/60;
@@ -529,7 +545,7 @@ function renderAnnual(){
   return '<div class="annualMonth"><span>'+name+(t.tracked?'':'<small>Fără pontaj</small>')+'</span><b class="'+balanceColor(delta)+'">'+formatBalance(delta)+'</b></div>';
  });
  $('annualYear').textContent=y;
- $('annualBalance').textContent=formatBalance(annualBalance);
+  $('annualBalance').textContent=formatBalance(annualBalance);
  $('annualBalance').className=balanceColor(annualBalance);
  $('annualEstimated').textContent=formatBalance(annualEstimated);
  $('annualEstimated').className=balanceColor(annualEstimated);
@@ -550,11 +566,26 @@ const exceptions=new Set(specialDays[kMonth]||[]);
 $('grid').innerHTML=days.map((d,i)=>{
 let k=key(d),v=db[k],b=holiday(d)
 if(b)hs.push(i+1+' · '+b+' — Liber de stat');if(exceptions.has(k)&&!b)hs.push(i+1+' · Altă zi nelucrătoare oficială')
-const sdslHours=v?.t===0&&v.h?sdslForShift(d,v.s,v.h):0;
+const ownSdsl=v?.t===0&&v.h?sdslForShift(d,v.s,v.h):0;
+const previous=d.getDate()===1?db[key(add(d,-1))]:null;
+const fromPrevious=previous?.t===0&&isSdslDay(d,b)?carry(d):0;
+const sdslHours=ownSdsl+fromPrevious;
+const sdslTitle=fromPrevious>0
+ ? formatTime(fromPrevious)+' SDSL din tura lunii precedente'+(ownSdsl?' + '+formatTime(ownSdsl)+' SDSL din tura care începe azi':'')
+ : 'Ore SDSL din tură în această lună';
 const shiftSdsl=sdslHours>0?sdslHours:null;
-const label=v?codes[v.t]+(v.h&&v.t!==6&&shiftSdsl===null?' '+fmt(v.h).replace(' ',''):''):'';
-const dayText=(i+1)+'<em>'+label+'</em>';
-const display=shiftSdsl===null?dayText:'<span class="shiftTop">'+dayText+'</span><span class="wkdHours" title="Ore SDSL din tură">'+shiftSdsl.toLocaleString('ro-RO',{maximumFractionDigits:2})+'<span class="sdslCode">SDSL</span></span>';
+const dayPart=v?Math.min(v.h,24-v.s):0;
+const crossesMonth=Boolean(v&&v.h>dayPart&&i===days.length-1);
+const incoming=previous?carry(d):0;
+const splitHours=crossesMonth||incoming>0;
+const label=splitHours
+ ? (v?codes[v.t]+' ':'↳ ')+fmt(dayPart+incoming).replace(' ','')
+ : v?codes[v.t]+(v.h&&v.t!==6&&shiftSdsl===null?' '+fmt(v.h).replace(' ',''):''):'';
+const partTitle=incoming>0
+ ? formatTime(incoming)+' din tura lunii precedente'+(dayPart?' + '+formatTime(dayPart)+' din activitatea de azi':'')
+ : crossesMonth?formatTime(dayPart)+' în această lună; '+formatTime(v.h-dayPart)+' în luna următoare':'';
+const dayText=(i+1)+(partTitle?'<em title="'+partTitle+'">':'<em>')+label+'</em>';
+const display=shiftSdsl===null?dayText:'<span class="shiftTop">'+dayText+'</span><span class="wkdHours" title="'+sdslTitle+'">'+shiftSdsl.toLocaleString('ro-RO',{maximumFractionDigits:2})+'<span class="sdslCode">SDSL</span></span>';
 return '<button data-i="'+i+'" style="'+(i?'':'grid-column:'+((d.getDay()+6)%7+1))+'" class="'+[v?'shift a'+v.t:'',we(d)?'we':'',b?'hol':'',k===key(now)?'today':'',shiftSdsl!==null?'hasHv':''].join(' ')+'">'+display+'</button>'}).join('')
 $('total').innerHTML='<div class="row"><small>Ore planificate</small><small>Normă lunară</small></div><div class="row"><strong>'+fmt(total)+'</strong><b>'+fmt(norm)+'</b></div><progress max="'+Math.max(1,target)+'" value="'+total+'"></progress><div class="row"><small>'+(norm===automaticNorm?automaticNorm/8+' zile × 8 h':'Normă introdusă manual')+'</small><small>'+(Math.abs(total-target)<1e-8?'Normă individuală atinsă':formatBalance(total-target)+' față de norma individuală')+'</small></div>'
 
@@ -584,7 +615,7 @@ function paint(){
  $('grid').classList.toggle('edit',editing);
  $('edit').textContent=editing?'Gata':'Editați';
  $('edit').setAttribute('aria-pressed',String(editing));
- $('hint').textContent=editing?'Glisează până la ziua dorită. Poți continua selecția în altă lună.':selected.size?'Alege o activitate sau apasă din nou ziua pentru detalii.':'Atinge o zi pentru activități sau glisează stânga/dreapta pentru a schimba luna.';
+ $('hint').textContent=editing?'Glisează până la ziua dorită. Poți continua selecția în altă lună.':selected.size?($('legend').hidden?'Apasă „MODIFICĂ Ture” ca să alegi o activitate.':'Alege o activitate sau apasă din nou ziua pentru detalii.'):'Atinge o zi pentru activități sau glisează stânga/dreapta pentru a schimba luna.';
  const picked=dates();
  $('detailsBtn').disabled=!picked.length;
  $('quickDelete').disabled=!picked.some(d=>db[key(d)]);
@@ -594,7 +625,7 @@ function paint(){
  $('quickClipCount').textContent=picked.length===1?'1 zi selectată':picked.length?picked.length+' zile selectate':'Copiat. Alege destinația.';
  $('quickCopy').disabled=!picked.length;
  $('quickPaste').disabled=!picked.length||!canPaste;
- if(showClip&&picked.length)$('hint').textContent='Poți copia, lipi, alege o activitate sau anula selecția.';
+ if(showClip&&picked.length)$('hint').textContent=$('legend').hidden?'Poți copia, lipi, anula selecția sau deschide „MODIFICĂ Ture”.':'Poți copia, lipi, alege o activitate sau anula selecția.';
  $('chosen').textContent=showClip?'Activități':picked.length===1?picked[0].toLocaleDateString('ro',{day:'numeric',month:'long'}):picked.length?picked.length+' zile':'Activități';
  $('titleCal').textContent=editing?picked.length+' selectate':'Calendar';
  for(const el of $('grid').children){
